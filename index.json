@@ -1,6 +1,115 @@
 {
   "campaigns": [
     {
+      "id": "litellm-1-107-0",
+      "name": "LiteLLM 1.107.0 release pipeline compromise",
+      "aliases": [
+        "PRIVCOLLECT"
+      ],
+      "first_seen": "2026-10-21",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "pypi",
+        "docker",
+        "github-actions"
+      ],
+      "summary": "An attacker with stolen developer GitHub CLI credentials, one of which belonged to an organization owner, disabled branch protection on LiteLLM's private release workflow and pointed it at the lookalike repository Berri-AI/litellm. The workflow signed and published malicious litellm 1.107.0 wheels to PyPI and compromised Docker images. The wheels added cook.pth, cook.py and sitecustomize.py to site-packages, so the payload ran on every Python start without litellm being imported. It collected developer, AI tool, cloud, browser, SSH and LiteLLM proxy database credentials, encrypted them and sent them to www.litellm.dev, and a loader could fetch more code through a dead drop on GitHub.",
+      "scale": [
+        {
+          "text": "All seven litellm 1.107.0 wheels were live on PyPI from 11:39:51 to 13:23 UTC on October 21, 2026.",
+          "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
+        },
+        {
+          "text": "Docker Hub tags v1.107.0, latest, main-latest and main-stable pointed to the compromised image from 11:46:56 to 14:20 UTC.",
+          "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "pypi",
+          "name": "litellm",
+          "versions": [
+            "1.107.0"
+          ],
+          "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
+        }
+      ],
+      "affected_note": "LiteLLM's incident post lists the affected Docker Hub and GHCR tags and their time windows.",
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "www.litellm.dev",
+          "description": "Exfiltration domain.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+        },
+        {
+          "type": "url",
+          "value": "http://www.litellm.dev/healthcheck",
+          "description": "Exfiltration URL.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+        },
+        {
+          "type": "url",
+          "value": "https://raw.githubusercontent.com/letters9813/pythonclient-test/main/domain.txt",
+          "description": "Dead drop the loader reads to find its server.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+        },
+        {
+          "type": "sha256",
+          "value": "7f191632e7320705d154b85204f1ae546b543acbd7e8861229b76f5042b92bdb",
+          "description": "cook.pth startup hook.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+        },
+        {
+          "type": "sha256",
+          "value": "462d0c9f67ca522d9e0e4acd245e90b36ce0d5353604a66bb7c43a1ec4a6fcf7",
+          "description": "litellm-1.107.0-cp310-abi3-manylinux_2_28_x86_64.whl. Microsoft lists the hashes of all seven wheels.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+        },
+        {
+          "type": "sha256",
+          "value": "1bbcb1443bc962e45f5aad53fe3d2c30600e0379715fb6c664cdd3ac126c339e",
+          "description": "Compromised Docker Hub image index.",
+          "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
+        },
+        {
+          "type": "file-path",
+          "value": "/tmp/.pc_once_72129118c59f5636c0bb",
+          "description": "Marker written after stolen data was sent.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+        },
+        {
+          "type": "file-path",
+          "value": "/tmp/remote_code_loader.lock",
+          "description": "Lock file created by the background loader.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+        },
+        {
+          "type": "repository-name",
+          "value": "Berri-AI/litellm",
+          "description": "Lookalike repository the release workflow was pointed at, instead of BerriAI/litellm.",
+          "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/blog/security-incident-oct-21-2026",
+          "publisher": "LiteLLM",
+          "title": "Contained: Oct 21, 2026 LiteLLM release v1.107.0 Compromised",
+          "published": "2026-10-21"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/",
+          "publisher": "Microsoft Security",
+          "title": "Inside the LiteLLM 1.107.0 supply chain compromise: Credential theft through Python startup hooks",
+          "published": "2026-10-23"
+        }
+      ],
+      "notes": "PRIVCOLLECT is a name taken from the payload, per Microsoft. LiteLLM believes the attacker got into an internal deployment that was exposed to the internet and took the GitHub CLI tokens from its logs. LiteLLM also believes its previous cosign signing key was exposed and replaced it on October 23, 2026. This is a different incident from the March 2026 TeamPCP compromise of litellm 1.82.7 and 1.82.8."
+    },
+    {
       "id": "load-mine",
       "name": "Load/Mine",
       "aliases": [],

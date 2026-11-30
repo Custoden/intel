@@ -1,4 +1,13 @@
 campaign,type,value,description,source
+litellm-1-107-0,domain,www.litellm.dev,Exfiltration domain.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+litellm-1-107-0,url,http://www.litellm.dev/healthcheck,Exfiltration URL.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+litellm-1-107-0,url,https://raw.githubusercontent.com/letters9813/pythonclient-test/main/domain.txt,Dead drop the loader reads to find its server.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+litellm-1-107-0,sha256,7f191632e7320705d154b85204f1ae546b543acbd7e8861229b76f5042b92bdb,cook.pth startup hook.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+litellm-1-107-0,sha256,462d0c9f67ca522d9e0e4acd245e90b36ce0d5353604a66bb7c43a1ec4a6fcf7,litellm-1.107.0-cp310-abi3-manylinux_2_28_x86_64.whl. Microsoft lists the hashes of all seven wheels.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+litellm-1-107-0,sha256,1bbcb1443bc962e45f5aad53fe3d2c30600e0379715fb6c664cdd3ac126c339e,Compromised Docker Hub image index.,https://docs.litellm.ai/blog/security-incident-oct-21-2026
+litellm-1-107-0,file-path,/tmp/.pc_once_72129118c59f5636c0bb,Marker written after stolen data was sent.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+litellm-1-107-0,file-path,/tmp/remote_code_loader.lock,Lock file created by the background loader.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+litellm-1-107-0,repository-name,Berri-AI/litellm,"Lookalike repository the release workflow was pointed at, instead of BerriAI/litellm.",https://docs.litellm.ai/blog/security-incident-oct-21-2026
 load-mine,ip,212.32.253.3,Reverse shell receiver on ports 443 and 9443.,https://pluto.security/blog/hugging-face-malware-campaign-load-mine/
 load-mine,ip,8.137.187.63,First wave server.,https://pluto.security/blog/hugging-face-malware-campaign-load-mine/
 load-mine,wallet,prl1p9s2a9gdy4n5yfuf5suhya2d2pyvaahmz3n3gzm3npyxkj79m7yyq9kgnrv,First wave mining payout wallet.,https://pluto.security/blog/hugging-face-malware-campaign-load-mine/
