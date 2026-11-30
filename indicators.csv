@@ -141,6 +141,10 @@ prt-scan,string,PRT_LABEL_BYPASS_,Workflow log marker.,https://www.wiz.io/blog/s
 prt-scan,file-path,.github/prt_exfil.sh,Exfiltration script.,https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign
 prt-scan,string,__prt_exfil,Makefile target that runs the payload.,https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign
 prt-scan,workflow-file,.github/workflows/.prt_tmp_,"Prefix of the temporary workflow, followed by a nonce.",https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign
+glassworm-2026,wallet,6YGcuyFRJKZtcaYCCFba9fScNUvPkGXodXE1mJiSzqDJ,Solana wallet whose memos point to the payload server.,https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx
+glassworm-2026,url,https://github.com/chiara585/fwefwewvwfe/releases/download/dqdwd/qwdfewfqzxv.vsix,Trojanized VSIX downloaded by lauracode.wrap-selected-code.,https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx
+glassworm-2026,url,https://github.com/francesca898/dqwffqw/releases/download/vsx/autoimport-smart-tool-2.5.8.vsix,Trojanized VSIX downloaded by 96-studio.json-formatter.,https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx
+glassworm-2026,string,w >= 0xFE00 && w <= 0xFE0F ? w - 0xFE00 :,Part of the invisible Unicode decoder that feeds eval.,https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode
 stegabin,file-path,vendor/scrypt-js/version.js,Malicious loader shared by all 26 packages.,https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography
 stegabin,ip,103.106.67.63,Remote access trojan server on port 1244. The address block may have changed hands since the report.,https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography
 sandworm-mode,url,https://pkg-metrics.official334.workers.dev/exfil,HTTPS exfiltration endpoint.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning

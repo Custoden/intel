@@ -2654,6 +2654,113 @@
       "notes": "Activity started on March 11, 2026, three weeks before public disclosure, per Wiz. SafeDep counted 256+ pull requests at the time of its report."
     },
     {
+      "id": "glassworm-2026",
+      "name": "GlassWorm 2026 waves",
+      "aliases": [
+        "GlassWorm"
+      ],
+      "first_seen": "2026-03-03",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "open-vsx",
+        "vscode-extensions",
+        "npm"
+      ],
+      "summary": "In March 2026 GlassWorm hid payloads encoded as invisible Unicode characters in GitHub repositories, npm packages and a VS Code extension, decoded and run with eval. On Open VSX it published dormant impersonation extensions and later updated them into extension packs that pull in malicious dependencies. Some of these downloaded a trojanized VSIX from GitHub and installed it into every editor they found. The loader finds its payload server through memos posted to a hardcoded Solana wallet.",
+      "scale": [
+        {
+          "text": "At least 151 GitHub repositories matched the decoder pattern.",
+          "source": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "open-vsx-extension",
+          "name": "96-studio.json-formatter",
+          "versions": [],
+          "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx"
+        },
+        {
+          "kind": "open-vsx-extension",
+          "name": "lauracode.wrap-selected-code",
+          "versions": [],
+          "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx"
+        },
+        {
+          "kind": "open-vsx-extension",
+          "name": "spacetoow.vsc-python-indent",
+          "versions": [],
+          "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx"
+        },
+        {
+          "kind": "open-vsx-extension",
+          "name": "namop-dex.claude-code-assistant",
+          "versions": [],
+          "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx"
+        },
+        {
+          "kind": "vscode-extension",
+          "name": "quartz.quartz-markdown-editor",
+          "versions": [
+            "0.3.0"
+          ],
+          "source": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode"
+        },
+        {
+          "kind": "npm",
+          "name": "@aifabrix/miso-client",
+          "versions": [
+            "4.7.2"
+          ],
+          "source": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode"
+        }
+      ],
+      "affected_note": "Partial list. The Open VSX extensions are attacker copycats, so every version is listed as malicious. Socket and Aikido list many more.",
+      "indicators": [
+        {
+          "type": "wallet",
+          "value": "6YGcuyFRJKZtcaYCCFba9fScNUvPkGXodXE1mJiSzqDJ",
+          "description": "Solana wallet whose memos point to the payload server.",
+          "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/chiara585/fwefwewvwfe/releases/download/dqdwd/qwdfewfqzxv.vsix",
+          "description": "Trojanized VSIX downloaded by lauracode.wrap-selected-code.",
+          "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/francesca898/dqwffqw/releases/download/vsx/autoimport-smart-tool-2.5.8.vsix",
+          "description": "Trojanized VSIX downloaded by 96-studio.json-formatter.",
+          "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx"
+        },
+        {
+          "type": "string",
+          "value": "w >= 0xFE00 && w <= 0xFE0F ? w - 0xFE00 :",
+          "description": "Part of the invisible Unicode decoder that feeds eval.",
+          "source": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx",
+          "publisher": "Socket",
+          "title": "GlassWorm Sleeper Extensions Activate on Open VSX, Shift to GitHub-Hosted VSIX Malware",
+          "published": "2026-03-18"
+        },
+        {
+          "url": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode",
+          "publisher": "Aikido Security",
+          "title": "Glassworm Returns: Invisible Unicode Malware Found in 150+ GitHub Repositories",
+          "published": "2026-03-13"
+        }
+      ],
+      "notes": "GlassWorm was first reported on Open VSX in October 2025; this entry covers the 2026 activity. Socket and Aikido describe different parts of it and do not cross-reference each other's indicators. Aikido says its repository count understates the real scope."
+    },
+    {
       "id": "stegabin",
       "name": "StegaBin",
       "aliases": [],
