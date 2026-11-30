@@ -4,8 +4,7 @@
   "description": "An attacker with write access to an action repository moves existing version tags to a malicious commit. Every workflow that references the action by tag runs the new code on its next run, with no change on the user side. This happened to tj-actions/changed-files, reviewdog/action-setup, aquasecurity/trivy-action and setup-trivy, actions-cool/issues-helper and codfish/semantic-release-action.",
   "defenses": [
     "Pin actions to full-length commit SHAs instead of tags.",
-    "If you maintain an action, turn on immutable releases so published tags cannot be moved.",
-    "Restrict which actions can run with an allow list."
+    "If you maintain an action, turn on immutable releases so published tags cannot be moved."
   ],
   "references": [
     {
