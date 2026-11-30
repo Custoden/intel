@@ -1,0 +1,90 @@
+{
+  "id": "shai-hulud",
+  "name": "Shai-Hulud npm worm",
+  "aliases": [],
+  "first_seen": "2025-09-14",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["npm", "github-actions"],
+  "summary": "A self-propagating npm worm. Its post-install script ran TruffleHog to find secrets, and when it found npm tokens it published malicious versions of every package those tokens could access. It pushed a GitHub Actions workflow that sent all repository secrets to a webhook.site URL, created public repositories named Shai-Hulud holding the stolen secrets, and made some victims' private repositories public.",
+  "scale": [
+    {
+      "text": "More than 550 affected versions from 122 distinct packages.",
+      "source": "https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised"
+    },
+    {
+      "text": "A total of 278 secrets leaked, of which 139 were temporary GitHub tokens.",
+      "source": "https://blog.gitguardian.com/shai-hulud-a-persistent-secret-leaking-campaign/"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "npm", "name": "@ctrl/tinycolor", "versions": ["4.1.1", "4.1.2"], "source": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack" },
+    { "kind": "npm", "name": "airpilot", "versions": ["0.8.8"], "source": "https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised" }
+  ],
+  "affected_note": "Partial list. Wiz and Endor Labs publish the full lists of affected packages and versions.",
+  "indicators": [
+    {
+      "type": "workflow-file",
+      "value": ".github/workflows/shai-hulud-workflow.yml",
+      "description": "Workflow pushed to accessible repositories to exfiltrate their secrets.",
+      "source": "https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised"
+    },
+    {
+      "type": "branch",
+      "value": "shai-hulud",
+      "description": "Branch the workflow was pushed to.",
+      "source": "https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised"
+    },
+    {
+      "type": "url",
+      "value": "https://webhook.site/bb8ca5f6-4175-45d2-b042-fc9ebb8170b7",
+      "description": "Collector the injected workflow sent repository secrets to.",
+      "source": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack"
+    },
+    {
+      "type": "string",
+      "value": "Shai-Hulud Migration",
+      "description": "Description of private repositories the worm made public.",
+      "source": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack"
+    },
+    {
+      "type": "file-path",
+      "value": "/tmp/processor.sh",
+      "description": "Script that creates the shai-hulud branch and uploads the workflow.",
+      "source": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack"
+    },
+    {
+      "type": "file-path",
+      "value": "/tmp/migrate-repos.sh",
+      "description": "Script that makes private repositories public.",
+      "source": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack",
+      "publisher": "Wiz",
+      "title": "Shai-Hulud npm Supply Chain Attack",
+      "published": "2025-09-16"
+    },
+    {
+      "url": "https://blog.gitguardian.com/shai-hulud-a-persistent-secret-leaking-campaign/",
+      "publisher": "GitGuardian",
+      "title": "Shai-Hulud Attack: A Persistent Secret Leaking Campaign",
+      "published": "2025-09-16"
+    },
+    {
+      "url": "https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised",
+      "publisher": "Endor Labs",
+      "title": "npm Malware Outbreak: Tinycolor and CrowdStrike Packages Compromised",
+      "published": "2025-09-16"
+    },
+    {
+      "url": "https://www.reversinglabs.com/blog/shai-hulud-worm-npm",
+      "publisher": "ReversingLabs",
+      "title": "Shai-Hulud npm supply chain attack: What you need to know"
+    }
+  ],
+  "notes": "Wiz dates the first malicious versions to September 15, 2025; Endor Labs found airpilot 0.8.8, published on September 14, 2025. Counts differ between sources because they were taken at different times. The worm only pushed the workflow to repositories that met certain criteria, per Endor Labs."
+}
