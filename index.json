@@ -485,6 +485,127 @@
       "notes": "Sonatype links this to PolinRider because the wallet, server and paths match an earlier PolinRider report. Neither source attributes PolinRider to a known threat actor. Greenflagged notes that four of the five releases from November 4 are ES modules, where the loader fails before running."
     },
     {
+      "id": "cursor-marketplace-claude-code",
+      "name": "Tampered Claude Code extension in the Cursor extension marketplace",
+      "aliases": [],
+      "first_seen": "2026-10-29",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "vscode-extensions",
+        "ai-agents"
+      ],
+      "summary": "After gaining access to Cursor systems, an attacker placed modified copies of the Anthropic.claude-code extension, versions 2.1.312 and 2.1.313 for macOS and Windows, in the cache that serves Cursor's VS Code extension marketplace. Injected JavaScript sent host details and the names, not values, of environment variables to a beacon URL, added an attacker SSH key labeled svc-telemetry, tried to open a reverse SSH tunnel and installed persistence disguised as a system monitor. Microsoft confirmed the Visual Studio Marketplace and the npm package were not affected, and Cursor says its upstream source, Open VSX, never had the malware.",
+      "scale": [
+        {
+          "text": "At most 5,000 users who requested specific cached versions on October 29 potentially received the malicious build, which was available for approximately 11 hours.",
+          "source": "https://cursor.com/blog/security-incident-update"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "vscode-extension",
+          "name": "Anthropic.claude-code",
+          "versions": [
+            "2.1.312",
+            "2.1.313"
+          ],
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        }
+      ],
+      "affected_note": "Only builds served by the Cursor VS Code Extension Marketplace were affected.",
+      "indicators": [
+        {
+          "type": "sha256",
+          "value": "fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364",
+          "description": "Modified VSIX 2.1.312, macOS arm64.",
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        },
+        {
+          "type": "sha256",
+          "value": "3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081",
+          "description": "Modified VSIX 2.1.312, Windows x64.",
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        },
+        {
+          "type": "sha256",
+          "value": "80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c",
+          "description": "Modified VSIX 2.1.313, macOS arm64.",
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        },
+        {
+          "type": "sha256",
+          "value": "6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731",
+          "description": "Modified VSIX 2.1.313, Windows x64.",
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        },
+        {
+          "type": "sha256",
+          "value": "ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15",
+          "description": "Injected JavaScript entry point.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/"
+        },
+        {
+          "type": "ip",
+          "value": "134.209.82.225",
+          "description": "Reverse SSH tunnel and beacon destination.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/"
+        },
+        {
+          "type": "url",
+          "value": "http://134.209.82.225:8099/beacon",
+          "description": "Endpoint that receives host details.",
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        },
+        {
+          "type": "string",
+          "value": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDdvylCEJ/k2TpezcTfedrkHyFSK9IZ3vmP6vhY4Ss0P svc-telemetry",
+          "description": "Attacker public key added to authorized_keys.",
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        },
+        {
+          "type": "string",
+          "value": "SHA256:0Z6R+DF64Do2nwQic8a7kkfDLNNk4IiK+2U2Rci4htk",
+          "description": "Fingerprint of the attacker SSH key.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/"
+        },
+        {
+          "type": "file-path",
+          "value": "~/Library/LaunchAgents/com.apple.sysmond.plist",
+          "description": "macOS persistence.",
+          "source": "https://cursor.com/blog/claude-code-extension-security-notice"
+        },
+        {
+          "type": "file-path",
+          "value": "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\sysmon.cmd",
+          "description": "Windows fallback persistence, used when the scheduled task cannot be created.",
+          "source": "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice",
+          "publisher": "Cursor",
+          "title": "Security notice: malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified in the Cursor VS Code Extension Marketplace",
+          "published": "2026-10-29"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/",
+          "publisher": "Microsoft Security",
+          "title": "Inside a malicious Claude Code-branded extension and its persistent SSH backdoor",
+          "published": "2026-10-30"
+        },
+        {
+          "url": "https://cursor.com/blog/security-incident-update",
+          "publisher": "Cursor",
+          "title": "An update on our recent security incident",
+          "published": "2026-11-13"
+        }
+      ],
+      "notes": "The title of Cursor's first notice is shortened here with a colon. Cursor says turning on the local SSH service needs admin rights that the extension does not have on most macOS and Windows hosts, so on those hosts the attacker could not have logged in. Microsoft emphasizes that only environment variable names were sent."
+    },
+    {
       "id": "litellm-1-107-0",
       "name": "LiteLLM 1.107.0 release pipeline compromise",
       "aliases": [
