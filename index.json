@@ -511,7 +511,9 @@
           "source": "https://cursor.com/blog/security-incident-update"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "malicious-ide-extensions"
+      ],
       "affected": [
         {
           "kind": "vscode-extension",
@@ -2447,7 +2449,8 @@
       "techniques": [
         "python-startup-hooks-pth",
         "publish-token-theft",
-        "actions-tag-hijacking"
+        "actions-tag-hijacking",
+        "malicious-ide-extensions"
       ],
       "affected": [
         {
@@ -2793,7 +2796,9 @@
           "source": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "malicious-ide-extensions"
+      ],
       "affected": [
         {
           "kind": "open-vsx-extension",
@@ -4556,6 +4561,43 @@
         "owasp_cicd": [
           "CICD-SEC-2"
         ]
+      }
+    },
+    {
+      "id": "malicious-ide-extensions",
+      "name": "Malicious or compromised editor extensions",
+      "description": "Attackers publish fake extensions to VS Code compatible marketplaces such as Open VSX, or get malicious code into a legitimate extension's release. Extensions run with the user's privileges and Workspace Trust does not restrict them. Examples include the Amazon Q Developer extension 1.84.0, a fake Solidity extension used against Cursor users, GlassWorm, and the tampered Claude Code extension served from Cursor's marketplace.",
+      "defenses": [
+        "Install only extensions you have checked, from publishers you trust, and control automatic updates. Workspace Trust does not limit extensions."
+      ],
+      "references": [
+        {
+          "url": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/",
+          "title": "Security Update for Amazon Q Developer Extension for Visual Studio Code (Version #1.84)"
+        },
+        {
+          "url": "https://securelist.com/open-source-package-for-cursor-ai-turned-into-a-crypto-heist/116908/",
+          "title": "The Solidity Language open-source package was used in a $500,000 crypto heist"
+        },
+        {
+          "url": "https://www.endorlabs.com/reports/invisible-threats-glassworm-unicode-vscode",
+          "title": "Invisible Threats and the Blind Spots of Security"
+        },
+        {
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice",
+          "title": "Security notice: malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified in the Cursor VS Code Extension Marketplace"
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+          "title": "VS Code Docs: Workspace Trust"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1176.002",
+          "T1195.002"
+        ],
+        "owasp_cicd": []
       }
     },
     {

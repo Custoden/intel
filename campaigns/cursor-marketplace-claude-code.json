@@ -13,7 +13,7 @@
       "source": "https://cursor.com/blog/security-incident-update"
     }
   ],
-  "techniques": [],
+  "techniques": ["malicious-ide-extensions"],
   "affected": [
     { "kind": "vscode-extension", "name": "Anthropic.claude-code", "versions": ["2.1.312", "2.1.313"], "source": "https://cursor.com/blog/claude-code-extension-security-notice" }
   ],

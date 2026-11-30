@@ -13,7 +13,7 @@
       "source": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode"
     }
   ],
-  "techniques": [],
+  "techniques": ["malicious-ide-extensions"],
   "affected": [
     { "kind": "open-vsx-extension", "name": "96-studio.json-formatter", "versions": [], "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx" },
     { "kind": "open-vsx-extension", "name": "lauracode.wrap-selected-code", "versions": [], "source": "https://socket.dev/blog/glassworm-sleeper-extensions-activated-on-open-vsx" },
