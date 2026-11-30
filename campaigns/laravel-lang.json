@@ -1,0 +1,78 @@
+{
+  "id": "laravel-lang",
+  "name": "Laravel-Lang tag rewrite",
+  "aliases": [],
+  "first_seen": "2026-05-22",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["packagist"],
+  "summary": "An attacker with organization-wide push access rewrote existing release tags in four Laravel-Lang repositories to point at malicious commits, so Packagist served the malicious code under old version numbers. The commits added src/helpers.php to Composer's autoload files, which made it run whenever vendor/autoload.php was loaded. It downloaded a PHP credential stealer from flipboxstudio.info, sent cloud, Kubernetes, Vault, CI/CD, SSH, browser, password manager and wallet data back to the same domain, and deleted its files.",
+  "scale": [
+    {
+      "text": "All 502 tags of laravel-lang/lang, 46 tags of laravel-lang/actions and 86 tags of laravel-lang/attributes were rewritten.",
+      "source": "https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack"
+    },
+    {
+      "text": "Approximately 700 historical versions across the four packages.",
+      "source": "https://snyk.io/blog/laravel-lang-supply-chain-advisory/"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "packagist", "name": "laravel-lang/lang", "versions": [], "source": "https://snyk.io/blog/laravel-lang-supply-chain-advisory/" },
+    { "kind": "packagist", "name": "laravel-lang/http-statuses", "versions": [], "source": "https://snyk.io/blog/laravel-lang-supply-chain-advisory/" },
+    { "kind": "packagist", "name": "laravel-lang/attributes", "versions": [], "source": "https://snyk.io/blog/laravel-lang-supply-chain-advisory/" },
+    { "kind": "packagist", "name": "laravel-lang/actions", "versions": [], "source": "https://snyk.io/blog/laravel-lang-supply-chain-advisory/" }
+  ],
+  "affected_note": "Existing tags were rewritten, so the version number alone does not show whether an install is safe. StepSecurity lists the malicious commits; compare the commit locked in composer.lock against them.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "flipboxstudio.info",
+      "description": "Server for the payload and stolen data, a typosquat of flipboxstudio.com.",
+      "source": "https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack"
+    },
+    {
+      "type": "url",
+      "value": "https://flipboxstudio.info/payload",
+      "description": "Stage 1 download.",
+      "source": "https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack"
+    },
+    {
+      "type": "url",
+      "value": "https://flipboxstudio.info/exfil",
+      "description": "Exfiltration endpoint.",
+      "source": "https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack"
+    },
+    {
+      "type": "file-path",
+      "value": "/tmp/.laravel_locale/",
+      "description": "Hidden directory for a PHP loader named with 12 hex characters, deleted within seconds.",
+      "source": "https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack",
+      "publisher": "StepSecurity",
+      "title": "Laravel-Lang Supply Chain Attack: Every Tag Across Multiple Composer Packages Rewritten to Steal CI Secrets"
+    },
+    {
+      "url": "https://snyk.io/blog/laravel-lang-supply-chain-advisory/",
+      "publisher": "Snyk",
+      "title": "Laravel Lang Supply Chain Advisory"
+    },
+    {
+      "url": "https://socket.dev/blog/laravel-lang-compromise",
+      "publisher": "Socket",
+      "title": "Laravel Lang Compromised with RCE Backdoor Across 700+ Versions"
+    },
+    {
+      "url": "https://www.aikido.dev/blog/supply-chain-attack-targets-laravel-lang-packages-with-credential-stealer",
+      "publisher": "Aikido Security",
+      "title": "Supply Chain Attack Targets Laravel-Lang Packages with Credential Stealer",
+      "published": "2026-05-22"
+    }
+  ],
+  "notes": "Version counts grew during the incident: Aikido's early count was 233 versions across three packages. Snyk says the attacker used a leaked GitHub personal access token, presumed to come from a recent GitHub data breach."
+}

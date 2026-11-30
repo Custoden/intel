@@ -1,4 +1,8 @@
 campaign,type,value,description,source
+laravel-lang,domain,flipboxstudio.info,"Server for the payload and stolen data, a typosquat of flipboxstudio.com.",https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
+laravel-lang,url,https://flipboxstudio.info/payload,Stage 1 download.,https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
+laravel-lang,url,https://flipboxstudio.info/exfil,Exfiltration endpoint.,https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
+laravel-lang,file-path,/tmp/.laravel_locale/,"Hidden directory for a PHP loader named with 12 hex characters, deleted within seconds.",https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
 teampcp,domain,models.litellm.cloud,Exfiltration endpoint of litellm 1.82.7 and 1.82.8. Data is sent with the header X-Filename: tpcp.tar.gz.,https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
 teampcp,url,https://checkmarx.zone/raw,"Polled for follow-on payloads, which are saved to /tmp/pglog and run.",https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
 teampcp,url,http://83.142.209.203:8080/ringtone.wav,"Second stage of the telnyx releases, hidden in a WAV file.",https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
