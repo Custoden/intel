@@ -13,7 +13,7 @@
       "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
     }
   ],
-  "techniques": ["typosquatting", "self-propagating-worm"],
+  "techniques": ["typosquatting", "self-propagating-worm", "ai-coding-agent-abuse"],
   "affected": [
     { "kind": "npm", "name": "claud-code", "versions": [], "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning" },
     { "kind": "npm", "name": "cloude-code", "versions": [], "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning" },

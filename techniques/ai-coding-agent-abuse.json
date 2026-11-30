@@ -1,0 +1,37 @@
+{
+  "id": "ai-coding-agent-abuse",
+  "name": "Abuse of AI coding agents",
+  "description": "Malware runs locally installed AI coding tools with flags that skip permission prompts, so the agent searches for secrets on the attacker's behalf, as the malicious Nx versions did. Attackers can also prompt-inject AI agents that run in CI with broad tool access and turn them into code execution in a privileged workflow, as Adnan Khan showed in Cline's issue triage workflow.",
+  "defenses": [
+    "Keep agent permission prompts and workspace trust on. Non-interactive runs (claude -p) show no trust or permission prompts, so use sandboxing and managed settings to restrict them.",
+    "Treat issue and pull request text as untrusted input to CI agents. Give agent workflows a read-only token and no secrets, and keep them off caches that release workflows use."
+  ],
+  "references": [
+    {
+      "url": "https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/",
+      "title": "Weaponizing AI Coding Agents for Malware in the Nx Malicious Package Security Incident"
+    },
+    {
+      "url": "https://adnanthekhan.com/posts/clinejection/",
+      "title": "Clinejection: Compromising Cline's Production Releases just by Prompting an Issue Triager"
+    },
+    {
+      "url": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm",
+      "title": "Post-mortem: Unauthorized Cline CLI npm publish on February 17, 2026"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/security",
+      "title": "Claude Code Docs: Security"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "title": "GitHub Docs: Secure use reference"
+    }
+  ],
+  "mappings": {
+    "attack": [],
+    "owasp_cicd": [
+      "CICD-SEC-4"
+    ]
+  }
+}
