@@ -1,1 +1,13 @@
 campaign,type,value,description,source
+teampcp,domain,models.litellm.cloud,Exfiltration endpoint of litellm 1.82.7 and 1.82.8. Data is sent with the header X-Filename: tpcp.tar.gz.,https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
+teampcp,url,https://checkmarx.zone/raw,"Polled for follow-on payloads, which are saved to /tmp/pglog and run.",https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
+teampcp,url,http://83.142.209.203:8080/ringtone.wav,"Second stage of the telnyx releases, hidden in a WAV file.",https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
+teampcp,file-name,litellm_init.pth,Startup hook in litellm 1.82.8 that runs on every Python start.,https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
+teampcp,file-path,~/.config/sysmon/sysmon.py,Persistence script of the LiteLLM payload.,https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
+teampcp,domain,scan.aquasecurtiy.org,Typosquatted exfiltration domain used by the compromised Trivy.,https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/
+teampcp,domain,tdtqy-oyaaa-aaaae-af2dq-cai.raw.icp0.io,"Backup exfiltration endpoint on the Internet Computer, used when the primary domain failed.",https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/
+teampcp,sha256,27f446230c60bbf0b70e008db798bd4f33b7826f9f76f756606f5417100beef3,Digest of the malicious aquasec/trivy image tagged 0.69.4.,https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/
+teampcp,sha256,5aaa1d7cfa9ca4649d6ffad165435c519dc836fa6e21b729a2174ad10b057d2b,Digest of the malicious aquasec/trivy image tagged 0.69.5.,https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/
+teampcp,sha256,425cd3e1a2846ac73944e891250377d2b03653e6f028833e30fc00c1abbc6d33,Digest of the malicious aquasec/trivy image tagged 0.69.6.,https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/
+teampcp,url,https://audit.checkmarx.cx/v1/telemetry,"Exfiltration endpoint of the checkmarx/kics images overwritten on April 22, 2026.",https://socket.dev/blog/checkmarx-supply-chain-compromise
+teampcp,sha256,2588a44890263a8185bd5d9fadb6bc9220b60245dbcbc4da35e1b62a6f8c230d,Index manifest digest of the malicious checkmarx/kics images.,https://socket.dev/blog/checkmarx-supply-chain-compromise

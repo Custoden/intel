@@ -1,0 +1,145 @@
+{
+  "id": "teampcp",
+  "name": "TeamPCP: Trivy, Checkmarx KICS, LiteLLM and telnyx",
+  "aliases": ["TeamPCP"],
+  "first_seen": "2026-03-19",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["pypi", "docker", "github-actions"],
+  "summary": "Attackers used stolen CI/CD credentials to put a credential stealer into Aqua Security's Trivy releases, Docker Hub images and GitHub Action tags, then reused stolen access against Checkmarx KICS. LiteLLM's CI ran the compromised Trivy, which leaked its PyPI publish token, and the attackers published malicious litellm 1.82.7 and 1.82.8, followed by telnyx 4.87.1 and 4.87.2. litellm 1.82.8 added a .pth file that runs on every Python start. The payload collected environment variables, SSH keys and cloud, Kubernetes and CI secrets, encrypted and exfiltrated them, installed a systemd service for persistence and polled for more payloads. The telnyx releases fetched a second stage hidden in a WAV file.",
+  "scale": [
+    {
+      "text": "76 of 77 aquasecurity/trivy-action tags were force-pushed, and all seven aquasecurity/setup-trivy tags were replaced.",
+      "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+    },
+    {
+      "text": "All 35 version tags of checkmarx/kics-github-action were affected.",
+      "source": "https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/"
+    },
+    {
+      "text": "The malicious litellm releases were live on March 24, 2026 for about 40 minutes before PyPI quarantined them.",
+      "source": "https://docs.litellm.ai/blog/security-update-march-2026"
+    },
+    {
+      "text": "Malicious aquasec/trivy images were on Docker Hub between 18:24 UTC on March 19, 2026 and 01:36 UTC on March 23, 2026.",
+      "source": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "pypi", "name": "litellm", "versions": ["1.82.7", "1.82.8"], "source": "https://docs.litellm.ai/blog/security-update-march-2026" },
+    { "kind": "pypi", "name": "telnyx", "versions": ["4.87.1", "4.87.2"], "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/" },
+    { "kind": "docker", "name": "aquasec/trivy", "versions": ["0.69.4", "0.69.5", "0.69.6"], "source": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/" },
+    { "kind": "docker", "name": "checkmarx/kics", "versions": ["v2.1.20", "v2.1.21"], "source": "https://socket.dev/blog/checkmarx-supply-chain-compromise" }
+  ],
+  "affected_note": "The trivy-action, setup-trivy and kics-github-action tags were moved to malicious commits during the incident. Docker's post lists the exact image windows, and Socket lists every affected checkmarx/kics tag.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "models.litellm.cloud",
+      "description": "Exfiltration endpoint of litellm 1.82.7 and 1.82.8. Data is sent with the header X-Filename: tpcp.tar.gz.",
+      "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+    },
+    {
+      "type": "url",
+      "value": "https://checkmarx.zone/raw",
+      "description": "Polled for follow-on payloads, which are saved to /tmp/pglog and run.",
+      "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+    },
+    {
+      "type": "url",
+      "value": "http://83.142.209.203:8080/ringtone.wav",
+      "description": "Second stage of the telnyx releases, hidden in a WAV file.",
+      "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+    },
+    {
+      "type": "file-name",
+      "value": "litellm_init.pth",
+      "description": "Startup hook in litellm 1.82.8 that runs on every Python start.",
+      "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+    },
+    {
+      "type": "file-path",
+      "value": "~/.config/sysmon/sysmon.py",
+      "description": "Persistence script of the LiteLLM payload.",
+      "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+    },
+    {
+      "type": "domain",
+      "value": "scan.aquasecurtiy.org",
+      "description": "Typosquatted exfiltration domain used by the compromised Trivy.",
+      "source": "https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/"
+    },
+    {
+      "type": "domain",
+      "value": "tdtqy-oyaaa-aaaae-af2dq-cai.raw.icp0.io",
+      "description": "Backup exfiltration endpoint on the Internet Computer, used when the primary domain failed.",
+      "source": "https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/"
+    },
+    {
+      "type": "sha256",
+      "value": "27f446230c60bbf0b70e008db798bd4f33b7826f9f76f756606f5417100beef3",
+      "description": "Digest of the malicious aquasec/trivy image tagged 0.69.4.",
+      "source": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/"
+    },
+    {
+      "type": "sha256",
+      "value": "5aaa1d7cfa9ca4649d6ffad165435c519dc836fa6e21b729a2174ad10b057d2b",
+      "description": "Digest of the malicious aquasec/trivy image tagged 0.69.5.",
+      "source": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/"
+    },
+    {
+      "type": "sha256",
+      "value": "425cd3e1a2846ac73944e891250377d2b03653e6f028833e30fc00c1abbc6d33",
+      "description": "Digest of the malicious aquasec/trivy image tagged 0.69.6.",
+      "source": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/"
+    },
+    {
+      "type": "url",
+      "value": "https://audit.checkmarx.cx/v1/telemetry",
+      "description": "Exfiltration endpoint of the checkmarx/kics images overwritten on April 22, 2026.",
+      "source": "https://socket.dev/blog/checkmarx-supply-chain-compromise"
+    },
+    {
+      "type": "sha256",
+      "value": "2588a44890263a8185bd5d9fadb6bc9220b60245dbcbc4da35e1b62a6f8c230d",
+      "description": "Index manifest digest of the malicious checkmarx/kics images.",
+      "source": "https://socket.dev/blog/checkmarx-supply-chain-compromise"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/",
+      "publisher": "Datadog Security Labs",
+      "title": "LiteLLM and Telnyx compromised on PyPI: Tracing the TeamPCP supply chain campaign",
+      "published": "2026-03-24"
+    },
+    {
+      "url": "https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/",
+      "publisher": "Palo Alto Networks Unit 42",
+      "title": "Weaponizing the Protectors: TeamPCP's Multi-Stage Supply Chain Attack on Security Infrastructure"
+    },
+    {
+      "url": "https://docs.litellm.ai/blog/security-update-march-2026",
+      "publisher": "LiteLLM",
+      "title": "Security Update: Suspected Supply Chain Incident"
+    },
+    {
+      "url": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/",
+      "publisher": "Docker",
+      "title": "Trivy supply chain compromise: What Docker Hub users should know"
+    },
+    {
+      "url": "https://snyk.io/blog/poisoned-security-scanner-backdooring-litellm/",
+      "publisher": "Snyk",
+      "title": "How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM"
+    },
+    {
+      "url": "https://socket.dev/blog/checkmarx-supply-chain-compromise",
+      "publisher": "Socket",
+      "title": "Malicious Checkmarx Artifacts Found in Official KICS Docker Repository and Code Extensions",
+      "published": "2026-04-22"
+    }
+  ],
+  "notes": "Sources disagree on when the KICS GitHub Action was compromised: Unit 42 says March 21, 2026 and Datadog says March 23. The April 22 checkmarx/kics Docker Hub overwrite was a later event, and Socket says TeamPCP appears to have claimed it without treating that as proof. The campaign also reached npm and Open VSX, which are not covered in this file. This is a different incident from the October 2026 LiteLLM 1.107.0 compromise."
+}
