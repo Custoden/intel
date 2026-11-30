@@ -1948,7 +1948,8 @@
       ],
       "techniques": [
         "publish-token-theft",
-        "self-propagating-worm"
+        "self-propagating-worm",
+        "pull-request-target-pwn-request"
       ],
       "affected": [
         {
@@ -2668,7 +2669,9 @@
           "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "pull-request-target-pwn-request"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -4423,6 +4426,50 @@
         "owasp_cicd": [
           "CICD-SEC-6",
           "CICD-SEC-5"
+        ]
+      }
+    },
+    {
+      "id": "pull-request-target-pwn-request",
+      "name": "Pwn requests: pull_request_target and workflow injection",
+      "description": "A workflow started by pull_request_target or another privileged trigger checks out and runs code from a fork, or puts attacker-controlled text such as a branch name or pull request title into a shell command. The attacker gets code execution with the base repository token, secrets or cache. Ultralytics, Nx, the hackerbot-claw bot and the TanStack compromise all started this way.",
+      "defenses": [
+        "Never check out untrusted code in a privileged workflow, and pass untrusted input through environment variables instead of inline expressions.",
+        "GitHub blocks pull_request_target by default from December 2, 2026. Keep the default rule, and allow the trigger in an Actions event policy only for workflows that need it.",
+        "Audit workflows with static analysis such as zizmor."
+      ],
+      "references": [
+        {
+          "url": "https://blog.yossarian.net/2024/12/06/zizmor-ultralytics-injection",
+          "title": "zizmor would have caught the Ultralytics workflow vulnerability"
+        },
+        {
+          "url": "https://nx.dev/blog/s1ngularity-postmortem",
+          "title": "S1ngularity - What Happened, How We Responded, What We Learned"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/hackerbot-claw-github-actions-exploitation",
+          "title": "hackerbot-claw: An AI-Powered Bot Actively Exploiting GitHub Actions"
+        },
+        {
+          "url": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem",
+          "title": "Postmortem: TanStack npm supply-chain compromise"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "title": "GitHub Docs: Secure use reference"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2",
+          "title": "pull_request_target blocked by default December 2"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1677"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-4"
         ]
       }
     },

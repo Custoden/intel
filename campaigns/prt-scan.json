@@ -13,7 +13,7 @@
       "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign"
     }
   ],
-  "techniques": [],
+  "techniques": ["pull-request-target-pwn-request"],
   "affected": [
     { "kind": "npm", "name": "@codfish/eslint-config", "versions": [], "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
     { "kind": "npm", "name": "@codfish/actions", "versions": [], "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" }
