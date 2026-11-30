@@ -16,6 +16,8 @@ Software supply chain and CI/CD attack campaigns, as machine-readable files. Eve
 curl -s https://raw.githubusercontent.com/Custoden/intel/main/indicators.csv
 ```
 
+Browse the campaigns at [custoden.com/intel](https://custoden.com/intel), or follow new ones with the [RSS feed](https://custoden.com/intel/feed.xml) or [JSON Feed](https://custoden.com/intel/feed.json).
+
 Indicator types include file names and paths, SHA-256 hashes, domains, IP addresses, URLs, literal strings found in malware, workflow file names, branch names, commits and wallet addresses. Values are stored exactly, not defanged, so treat the files as data and do not open the URLs.
 
 The [Custoden API](https://docs.custoden.com) checks packages and workflows against these campaigns, along with behavior that new variants share.
