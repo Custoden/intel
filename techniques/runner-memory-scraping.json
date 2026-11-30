@@ -1,7 +1,7 @@
 {
   "id": "runner-memory-scraping",
   "name": "Reading secrets from CI runner memory",
-  "description": "Malicious code on a Linux GitHub Actions runner reads the memory of the Runner.Worker process through /proc to collect every secret the job holds, including secrets the step never referenced. tj-actions/changed-files, reviewdog/action-setup, Mini Shai-Hulud and the actions-cool tag hijack did this.",
+  "description": "Malicious code on a Linux GitHub Actions runner reads the memory of the Runner.Worker process through /proc to collect every secret the job holds. tj-actions/changed-files, reviewdog/action-setup, Mini Shai-Hulud and the actions-cool tag hijack did this.",
   "defenses": [
     "Give secrets and OIDC permissions (id-token: write) only to the jobs that need them, keep release jobs separate from jobs that run third-party code, and pin actions to commit SHAs."
   ],
