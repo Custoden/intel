@@ -1,0 +1,48 @@
+{
+  "id": "prt-scan",
+  "name": "prt-scan",
+  "aliases": [],
+  "first_seen": "2026-03-11",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["github-actions", "npm"],
+  "summary": "One actor using six GitHub accounts forked repositories with pull_request_target workflows and opened automated pull requests from branches named prt-scan-<12 hex characters>. The payload was hidden in files that run during CI, such as conftest.py, package.json scripts, Makefiles, build.rs and setup.py. It dumped environment variables and the workflow token into the log between marker strings, and tried to create a temporary workflow on the default branch.",
+  "scale": [
+    {
+      "text": "Well over 500 malicious pull requests, over 475 of them in 26 hours, with a success rate under 10%.",
+      "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "npm", "name": "@codfish/eslint-config", "versions": [], "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "kind": "npm", "name": "@codfish/actions", "versions": [], "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" }
+  ],
+  "affected_note": "Only versions shaped like 0.0.0-PR-<number>--<commit> were malicious, per Wiz. Other versions of these packages are legitimate.",
+  "indicators": [
+    { "type": "branch", "value": "prt-scan-", "description": "Prefix of pull request branches, followed by 12 hex characters.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "string", "value": "==PRT_EXFIL_START_", "description": "Workflow log marker.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "string", "value": "==PRT_RECON_START_", "description": "Workflow log marker.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "string", "value": "==PRT_HARVEST_START_", "description": "Workflow log marker.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "string", "value": "PRT_GIT_AUTH=", "description": "Workflow log marker.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "string", "value": "PRT_LABEL_BYPASS_", "description": "Workflow log marker.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "file-path", "value": ".github/prt_exfil.sh", "description": "Exfiltration script.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "string", "value": "__prt_exfil", "description": "Makefile target that runs the payload.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" },
+    { "type": "workflow-file", "value": ".github/workflows/.prt_tmp_", "description": "Prefix of the temporary workflow, followed by a nonce.", "source": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign" }
+  ],
+  "sources": [
+    {
+      "url": "https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign",
+      "publisher": "Wiz",
+      "title": "prt-scan: AI-Powered GitHub Actions Supply Chain Attack",
+      "published": "2026-04-04"
+    },
+    {
+      "url": "https://safedep.io/blog/prt-scan-github-actions-exfiltration-campaign",
+      "publisher": "SafeDep",
+      "title": "prt-scan: A 5-Phase GitHub Actions Credential Theft Campaign",
+      "published": "2026-04-03"
+    }
+  ],
+  "notes": "Activity started on March 11, 2026, three weeks before public disclosure, per Wiz. SafeDep counted 256+ pull requests at the time of its report."
+}
