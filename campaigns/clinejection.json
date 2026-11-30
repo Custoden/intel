@@ -13,7 +13,7 @@
       "source": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts"],
+  "techniques": ["npm-install-lifecycle-scripts", "publish-token-theft"],
   "affected": [
     { "kind": "npm", "name": "cline", "versions": ["2.3.0"], "source": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm" }
   ],

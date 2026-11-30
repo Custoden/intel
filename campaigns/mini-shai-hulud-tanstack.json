@@ -13,7 +13,7 @@
       "source": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem"
     }
   ],
-  "techniques": [],
+  "techniques": ["publish-token-theft"],
   "affected": [
     { "kind": "npm", "name": "@tanstack/react-router", "versions": ["1.169.5", "1.169.8"], "source": "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem" },
     { "kind": "npm", "name": "@tanstack/router-core", "versions": ["1.169.5", "1.169.8"], "source": "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem" },

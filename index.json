@@ -223,7 +223,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "publish-token-theft"
       ],
       "affected": [
         {
@@ -1944,7 +1945,9 @@
           "source": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "publish-token-theft"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -2247,7 +2250,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "publish-token-theft"
       ],
       "affected": [
         {
@@ -2425,7 +2429,8 @@
         }
       ],
       "techniques": [
-        "python-startup-hooks-pth"
+        "python-startup-hooks-pth",
+        "publish-token-theft"
       ],
       "affected": [
         {
@@ -3332,7 +3337,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "publish-token-theft"
       ],
       "affected": [
         {
@@ -3714,7 +3720,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "publish-token-theft"
       ],
       "affected": [
         {
@@ -4359,6 +4366,57 @@
         ],
         "owasp_cicd": [
           "CICD-SEC-3"
+        ]
+      }
+    },
+    {
+      "id": "publish-token-theft",
+      "name": "Theft of registry publish tokens and CI credentials",
+      "description": "Long-lived registry tokens and CI secrets are stolen from workflows, runners or developer machines and used to publish releases outside the normal release process. Tokens that are not revoked after an incident allow a second wave: Ultralytics was hit twice this way. Nx lost its npm token through a workflow injection, LiteLLM lost its PyPI token to a compromised Trivy action, and GhostAction collected thousands of secrets from injected workflows.",
+      "defenses": [
+        "Replace long-lived PyPI tokens with Trusted Publishers, which issue short-lived tokens through OpenID Connect.",
+        "Use npm trusted publishing and disallow token publishing for the package.",
+        "Give GITHUB_TOKEN the least privilege it needs and expose secrets only to the jobs that use them.",
+        "After an incident, revoke every credential the affected workflow could reach, not only the one known to be stolen."
+      ],
+      "references": [
+        {
+          "url": "https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/",
+          "title": "Supply-chain attack analysis: Ultralytics"
+        },
+        {
+          "url": "https://nx.dev/blog/s1ngularity-postmortem",
+          "title": "S1ngularity - What Happened, How We Responded, What We Learned"
+        },
+        {
+          "url": "https://snyk.io/blog/poisoned-security-scanner-backdooring-litellm/",
+          "title": "How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM"
+        },
+        {
+          "url": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/",
+          "title": "The GhostAction Campaign: 3,325 Secrets Stolen Through Compromised GitHub Workflows"
+        },
+        {
+          "url": "https://docs.pypi.org/trusted-publishers/",
+          "title": "PyPI Docs: Publishing to PyPI with a Trusted Publisher"
+        },
+        {
+          "url": "https://docs.npmjs.com/trusted-publishers",
+          "title": "npm Docs: Trusted publishing for npm packages"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "title": "GitHub Docs: Secure use reference"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1528",
+          "T1195.002"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-6",
+          "CICD-SEC-5"
         ]
       }
     },

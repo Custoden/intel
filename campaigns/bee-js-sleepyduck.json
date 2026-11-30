@@ -13,7 +13,7 @@
       "source": "https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts"],
+  "techniques": ["npm-install-lifecycle-scripts", "publish-token-theft"],
   "affected": [
     { "kind": "npm", "name": "@ethersphere/bee-js", "versions": ["13.3.0"], "source": "https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3" }
   ],
