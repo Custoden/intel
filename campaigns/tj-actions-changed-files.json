@@ -13,7 +13,7 @@
       "source": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
     }
   ],
-  "techniques": ["actions-tag-hijacking"],
+  "techniques": ["actions-tag-hijacking", "log-masking-bypass-encoding"],
   "affected": [
     {
       "kind": "github-action",

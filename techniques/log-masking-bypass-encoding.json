@@ -1,0 +1,29 @@
+{
+  "id": "log-masking-bypass-encoding",
+  "name": "Bypassing secret masking in logs by encoding",
+  "description": "CI systems hide secrets in logs only when the exact value appears. Malicious code encodes secrets, for example as double base64, before printing them, so they appear in workflow logs unmasked. In public repositories anyone can read those logs. tj-actions/changed-files and reviewdog/action-setup did this.",
+  "defenses": [
+    "Treat log masking as best effort. Register derived values as secrets too, and keep secrets out of jobs that run third-party code.",
+    "After an incident, search workflow logs for encoded blobs and rotate any secret that may have been printed."
+  ],
+  "references": [
+    {
+      "url": "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction",
+      "title": "Supply Chain Compromise of Third-Party tj-actions/changed-files (CVE-2025-30066) and reviewdog/action-setup@v1 (CVE-2025-30154)"
+    },
+    {
+      "url": "https://www.wiz.io/blog/new-github-action-supply-chain-attack-reviewdog-action-setup",
+      "title": "GitHub Action supply chain attack: reviewdog/action-setup"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "title": "GitHub Docs: Secure use reference"
+    }
+  ],
+  "mappings": {
+    "attack": [],
+    "owasp_cicd": [
+      "CICD-SEC-6"
+    ]
+  }
+}
