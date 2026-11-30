@@ -330,7 +330,9 @@
           "source": "https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "blockchain-dead-drop-c2"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -2269,7 +2271,8 @@
       "techniques": [
         "npm-install-lifecycle-scripts",
         "publish-token-theft",
-        "self-propagating-worm"
+        "self-propagating-worm",
+        "blockchain-dead-drop-c2"
       ],
       "affected": [
         {
@@ -2798,7 +2801,8 @@
       ],
       "techniques": [
         "malicious-ide-extensions",
-        "invisible-unicode-obfuscation"
+        "invisible-unicode-obfuscation",
+        "blockchain-dead-drop-c2"
       ],
       "affected": [
         {
@@ -4380,6 +4384,38 @@
         "owasp_cicd": [
           "CICD-SEC-4"
         ]
+      }
+    },
+    {
+      "id": "blockchain-dead-drop-c2",
+      "name": "Blockchain and decentralized dead drops for command and control",
+      "description": "First-stage malware looks up its next-stage URL in data stored on a blockchain, such as Solana transaction memos or Ethereum smart contracts, or on an Internet Computer canister. No registrar or hosting provider can take this down, and the attacker can change the payload at any time. GlassWorm used Solana, the colortoolsv2 and mimelib2 npm packages used Ethereum, and CanisterWorm used an Internet Computer canister.",
+      "defenses": [
+        "Because the lookup cannot be taken down, stop the first stage: turn off install scripts by default and set a minimum release age."
+      ],
+      "references": [
+        {
+          "url": "https://www.endorlabs.com/reports/invisible-threats-glassworm-unicode-vscode",
+          "title": "Invisible Threats and the Blind Spots of Security"
+        },
+        {
+          "url": "https://www.reversinglabs.com/blog/ethereum-contracts-malicious-code",
+          "title": "Ethereum smart contracts used to push malicious code on npm"
+        },
+        {
+          "url": "https://www.aikido.dev/blog/teampcp-deploys-worm-npm-trivy-compromise",
+          "title": "TeamPCP deploys CanisterWorm on NPM following Trivy compromise"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/v11/using-npm/config",
+          "title": "npm Docs: Config"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1102.001"
+        ],
+        "owasp_cicd": []
       }
     },
     {

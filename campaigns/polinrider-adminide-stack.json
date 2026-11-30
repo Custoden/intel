@@ -13,7 +13,7 @@
       "source": "https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages"
     }
   ],
-  "techniques": [],
+  "techniques": ["blockchain-dead-drop-c2"],
   "affected": [
     { "kind": "npm", "name": "@adminide-stack/utils", "versions": ["0.0.16-129", "0.0.16-130"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
     { "kind": "npm", "name": "@adminide-stack/client-redux", "versions": ["0.0.16-18"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
