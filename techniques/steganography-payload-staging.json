@@ -1,14 +1,19 @@
 {
   "id": "steganography-payload-staging",
-  "name": "Payloads hidden in media files",
-  "description": "The next-stage payload is hidden inside an ordinary-looking media file, such as a WAV audio file downloaded at runtime, so network and file inspection see only a normal asset. The malicious telnyx releases on PyPI did this.",
+  "name": "Steganography for payloads and server addresses",
+  "description": "Malware hides its next stage, or the address of its server, inside ordinary-looking content so network and file inspection see nothing unusual. The malicious telnyx releases on PyPI downloaded a payload hidden in a WAV audio file, and the StegaBin npm packages decoded their server addresses from text in Pastebin posts using character-level steganography.",
   "defenses": [
-    "Publish with Trusted Publishers so a stolen API token cannot upload the release that carries the downloader."
+    "Publish with Trusted Publishers so a stolen API token cannot upload the release that carries the downloader.",
+    "Treat install-time code that downloads media files or paste site content and decodes it as suspicious."
   ],
   "references": [
     {
       "url": "https://github.com/team-telnyx/telnyx-python/security/advisories/GHSA-955r-262c-33jc",
       "title": "Malicious code in PyPI versions 4.87.1 and 4.87.2"
+    },
+    {
+      "url": "https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography",
+      "title": "StegaBin: 26 Malicious npm Packages Use Pastebin Steganography to Deploy Multi-Stage Credential Stealer"
     },
     {
       "url": "https://docs.pypi.org/trusted-publishers/",
