@@ -25,7 +25,7 @@
       "source": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/"
     }
   ],
-  "techniques": ["python-startup-hooks-pth", "publish-token-theft", "actions-tag-hijacking", "malicious-ide-extensions"],
+  "techniques": ["python-startup-hooks-pth", "publish-token-theft", "actions-tag-hijacking", "malicious-ide-extensions", "steganography-payload-staging"],
   "affected": [
     { "kind": "pypi", "name": "litellm", "versions": ["1.82.7", "1.82.8"], "source": "https://docs.litellm.ai/blog/security-update-march-2026" },
     { "kind": "pypi", "name": "telnyx", "versions": ["4.87.1", "4.87.2"], "source": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/" },

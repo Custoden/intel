@@ -1,0 +1,24 @@
+{
+  "id": "steganography-payload-staging",
+  "name": "Payloads hidden in media files",
+  "description": "The next-stage payload is hidden inside an ordinary-looking media file, such as a WAV audio file downloaded at runtime, so network and file inspection see only a normal asset. The malicious telnyx releases on PyPI did this.",
+  "defenses": [
+    "Publish with Trusted Publishers so a stolen API token cannot upload the release that carries the downloader."
+  ],
+  "references": [
+    {
+      "url": "https://github.com/team-telnyx/telnyx-python/security/advisories/GHSA-955r-262c-33jc",
+      "title": "Malicious code in PyPI versions 4.87.1 and 4.87.2"
+    },
+    {
+      "url": "https://docs.pypi.org/trusted-publishers/",
+      "title": "PyPI Docs: Publishing to PyPI with a Trusted Publisher"
+    }
+  ],
+  "mappings": {
+    "attack": [
+      "T1027.003"
+    ],
+    "owasp_cicd": []
+  }
+}
