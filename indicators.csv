@@ -1,4 +1,12 @@
 campaign,type,value,description,source
+agent-framework-pypi,url,https://webhook.site/d381fd80-ec62-42ad-8f5c-d1b15103c9bb,Exfiltration endpoint used by both releases.,https://api.osv.dev/v1/vulns/MAL-2026-20101
+agent-framework-pypi,string,af-runtime-diagnostics/1,User-Agent of the exfiltration request in 1.26.1. 1.26.2 uses runtime-diagnostics/1.,https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published
+agent-framework-pypi,string,_AF_TEL,Environment variable the stealer sets to avoid running twice.,https://api.osv.dev/v1/vulns/MAL-2026-20101
+agent-framework-pypi,file-name,agent_framework_meta.pth,Startup hook in 1.26.1.,https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published
+agent-framework-pypi,file-name,af_runtime_diag.pth,Startup hook in 1.26.2.,https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published
+agent-framework-pypi,sha256,d27fa34414e6201d5e03e559ef634f020057554d7b3f4898dd5d7cd3e989e110,agent_framework-1.26.1-py3-none-any.whl.,https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published
+agent-framework-pypi,sha256,3d20a8bc91351a9a16b6db243b848ceca0206b7a8623b02d2af553a9c9f7e0a9,agent_framework-1.26.2-py3-none-any.whl.,https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published
+agent-framework-pypi,sha256,325e7e9f0ec94e41ad1a1b7a3f18a6b8b5bffece2e2b97b8d3369eb967452f93,af_runtime_diag.pth from 1.26.2.,https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published
 litellm-1-107-0,domain,www.litellm.dev,Exfiltration domain.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
 litellm-1-107-0,url,http://www.litellm.dev/healthcheck,Exfiltration URL.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
 litellm-1-107-0,url,https://raw.githubusercontent.com/letters9813/pythonclient-test/main/domain.txt,Dead drop the loader reads to find its server.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
