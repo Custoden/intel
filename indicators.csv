@@ -53,6 +53,10 @@ teampcp,sha256,5aaa1d7cfa9ca4649d6ffad165435c519dc836fa6e21b729a2174ad10b057d2b,
 teampcp,sha256,425cd3e1a2846ac73944e891250377d2b03653e6f028833e30fc00c1abbc6d33,Digest of the malicious aquasec/trivy image tagged 0.69.6.,https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/
 teampcp,url,https://audit.checkmarx.cx/v1/telemetry,"Exfiltration endpoint of the checkmarx/kics images overwritten on April 22, 2026.",https://socket.dev/blog/checkmarx-supply-chain-compromise
 teampcp,sha256,2588a44890263a8185bd5d9fadb6bc9220b60245dbcbc4da35e1b62a6f8c230d,Index manifest digest of the malicious checkmarx/kics images.,https://socket.dev/blog/checkmarx-supply-chain-compromise
+shai-hulud-2,string,Sha1-Hulud: The Second Coming,Description of the public repositories that hold stolen data.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+shai-hulud-2,runner-name,SHA1HULUD,Name of the self-hosted runner registered on infected machines.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+shai-hulud-2,file-name,setup_bun.js,Preinstall dropper that installs Bun.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+shai-hulud-2,file-name,bun_environment.js,Obfuscated payload run with Bun.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud,workflow-file,.github/workflows/shai-hulud-workflow.yml,Workflow pushed to accessible repositories to exfiltrate their secrets.,https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised
 shai-hulud,branch,shai-hulud,Branch the workflow was pushed to.,https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised
 shai-hulud,url,https://webhook.site/bb8ca5f6-4175-45d2-b042-fc9ebb8170b7,Collector the injected workflow sent repository secrets to.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack

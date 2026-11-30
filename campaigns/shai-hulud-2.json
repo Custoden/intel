@@ -1,0 +1,63 @@
+{
+  "id": "shai-hulud-2",
+  "name": "Shai-Hulud 2.0",
+  "aliases": ["Sha1-Hulud: The Second Coming"],
+  "first_seen": "2025-11-24",
+  "first_seen_basis": "first-public-report",
+  "updated": "2026-11-30",
+  "targets": ["npm", "github-actions"],
+  "summary": "A second self-replicating npm worm. Infected packages gained setup_bun.js and bun_environment.js, triggered by a new preinstall script, which installed the Bun runtime and used it to run an obfuscated credential stealer. It published stolen data to public GitHub repositories described as Sha1-Hulud: The Second Coming, registered infected machines as self-hosted runners named SHA1HULUD, and added a workflow that runs commands from GitHub discussion bodies as a backdoor.",
+  "scale": [
+    {
+      "text": "796 unique npm packages with over 20 million weekly downloads, and 1,092 unique package versions.",
+      "source": "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/"
+    },
+    {
+      "text": "Over 25,000 exfiltration repositories created.",
+      "source": "https://www.sumologic.com/blog/detect-sha1-hulud"
+    }
+  ],
+  "techniques": [],
+  "affected_note": "Datadog publishes a validated list of affected packages and versions in its indicators-of-compromise repository, linked from its analysis.",
+  "indicators": [
+    {
+      "type": "string",
+      "value": "Sha1-Hulud: The Second Coming",
+      "description": "Description of the public repositories that hold stolen data.",
+      "source": "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/"
+    },
+    {
+      "type": "runner-name",
+      "value": "SHA1HULUD",
+      "description": "Name of the self-hosted runner registered on infected machines.",
+      "source": "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/"
+    },
+    {
+      "type": "file-name",
+      "value": "setup_bun.js",
+      "description": "Preinstall dropper that installs Bun.",
+      "source": "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/"
+    },
+    {
+      "type": "file-name",
+      "value": "bun_environment.js",
+      "description": "Obfuscated payload run with Bun.",
+      "source": "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/",
+      "publisher": "Datadog Security Labs",
+      "title": "The Shai-Hulud 2.0 npm worm: analysis, and what you need to know",
+      "published": "2025-11-25"
+    },
+    {
+      "url": "https://www.sumologic.com/blog/detect-sha1-hulud",
+      "publisher": "Sumo Logic",
+      "title": "Detecting SHA1-Hulud: the logs must flow",
+      "published": "2025-11-26"
+    }
+  ],
+  "notes": "Datadog counted over 14,000 affected GitHub repositories, while Sumo Logic reported over 25,000 exfiltration repositories. The counts measure different things at different times."
+}
