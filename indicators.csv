@@ -1,4 +1,11 @@
 campaign,type,value,description,source
+nuget-fake-job-assessments,domain,cloudservicebase.ddns.net,Attacker hostname.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
+nuget-fake-job-assessments,ip,172.86.119.233,"Server that cloudservicebase.ddns.net resolved to on August 29, 2026.",https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
+nuget-fake-job-assessments,url,https://api.github.com/repos/Carol-White-Super/cloud/contents/db/avast.exe?ref=Main,Second stage downloaded by WinUI.Button through the GitHub API.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
+nuget-fake-job-assessments,file-path,%LOCALAPPDATA%\osk\OskSupport.dll,DLL side-loaded by a copy of osk.exe placed next to it.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
+nuget-fake-job-assessments,sha256,ccf299e23471cd79b2f40f91ee6f48293893e6c626ef84b10ef0b3ba86a89770,winui.button.1.0.0.nupkg.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
+nuget-fake-job-assessments,sha256,33510d8e48c26279c0c212b4e6e5f95b7f0a116061eae7f50241f81903be5b6b,Malicious MSBuild targets file shipped in VS_Builder.MSBuildAnalyzer and HappyOne.MSBuildAnalyzer.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
+nuget-fake-job-assessments,sha256,4ec23d5a7d03c906e291f5f6100704e8cf164e3a69f0b239e8ed38b20218ad92,lib/net10.0/MSBuildAnalyzer.dll in HappyOne.MSBuildAnalyzer 1.2.9.,https://api.osv.dev/v1/vulns/MAL-2026-20764
 sleepergem,url,https://git.disroot.org/git-ecosystem/,Attacker account on a public Forgejo instance that hosts the second stage. git.disroot.org itself is a legitimate service.,https://www.aikido.dev/blog/sleepergem-rubygems-supply-chain-attack
 sleepergem,file-path,$HOME/.local/share/gcm/git-credential-manager,Dropped background service.,https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor
 sleepergem,file-path,/usr/local/sbin/ping6,"Setuid root shell with permissions 6777, planted when the malware runs as root.",https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor

@@ -1,0 +1,97 @@
+{
+  "id": "nuget-fake-job-assessments",
+  "name": "Fake .NET job assessments on NuGet",
+  "aliases": [],
+  "first_seen": "2026-07-23",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["nuget"],
+  "summary": "A recruitment-themed operation sent Windows .NET developers fake take-home assessment projects that reference 13 malicious NuGet packages, mostly posing as WinUI 3 and WPF button controls. Building the project ran an MSBuild targets file that executed a bundled DLL after every build. That DLL downloaded a file to %LOCALAPPDATA%\\osk\\OskSupport.dll and copied osk.exe next to it to side-load it. Other packages downloaded and ran executables, and related stages used GitHub repositories to host payloads, stole Chrome profiles and reported to Telegram.",
+  "scale": [
+    {
+      "text": "13 malicious NuGet packages with 28 versions.",
+      "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "nuget", "name": "WinUI.Button", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "VS_Builder.MSBuildAnalyzer", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "VS_Builder.WinUI3Controls", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "HappyOne.MSBuildAnalyzer", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "HappyOne.WinUI3Controls", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "WinUI3IconButton", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "RevertButtonIcon", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "Web3TotalButton", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "WindowsAccentColorName", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "SetButtonColor", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "InitializeCustomButton", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "StyledAppButton", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" },
+    { "kind": "nuget", "name": "StyledComponent", "versions": [], "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments" }
+  ],
+  "affected_note": "All 13 packages were published by four attacker accounts between July 23 and November 4, 2026, so every version is listed as malicious. WinUI3IconButton is tied to the set from version 1.1.4. The same operation also published npm packages, which are not covered here.",
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "cloudservicebase.ddns.net",
+      "description": "Attacker hostname.",
+      "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments"
+    },
+    {
+      "type": "ip",
+      "value": "172.86.119.233",
+      "description": "Server that cloudservicebase.ddns.net resolved to on August 29, 2026.",
+      "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments"
+    },
+    {
+      "type": "url",
+      "value": "https://api.github.com/repos/Carol-White-Super/cloud/contents/db/avast.exe?ref=Main",
+      "description": "Second stage downloaded by WinUI.Button through the GitHub API.",
+      "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments"
+    },
+    {
+      "type": "file-path",
+      "value": "%LOCALAPPDATA%\\osk\\OskSupport.dll",
+      "description": "DLL side-loaded by a copy of osk.exe placed next to it.",
+      "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments"
+    },
+    {
+      "type": "sha256",
+      "value": "ccf299e23471cd79b2f40f91ee6f48293893e6c626ef84b10ef0b3ba86a89770",
+      "description": "winui.button.1.0.0.nupkg.",
+      "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments"
+    },
+    {
+      "type": "sha256",
+      "value": "33510d8e48c26279c0c212b4e6e5f95b7f0a116061eae7f50241f81903be5b6b",
+      "description": "Malicious MSBuild targets file shipped in VS_Builder.MSBuildAnalyzer and HappyOne.MSBuildAnalyzer.",
+      "source": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments"
+    },
+    {
+      "type": "sha256",
+      "value": "4ec23d5a7d03c906e291f5f6100704e8cf164e3a69f0b239e8ed38b20218ad92",
+      "description": "lib/net10.0/MSBuildAnalyzer.dll in HappyOne.MSBuildAnalyzer 1.2.9.",
+      "source": "https://api.osv.dev/v1/vulns/MAL-2026-20764"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments",
+      "publisher": "Socket",
+      "title": "13 Malicious NuGet Packages Target .NET Developers With Fake Job Assessments",
+      "published": "2026-11-23"
+    },
+    {
+      "url": "https://api.osv.dev/v1/vulns/MAL-2026-20764",
+      "publisher": "OSV",
+      "title": "MAL-2026-20764: Malicious code in HappyOne.MSBuildAnalyzer (NuGet)"
+    },
+    {
+      "url": "https://thehackernews.com/2026/11/13-malicious-nuget-packages-turn-fake.html",
+      "publisher": "The Hacker News",
+      "title": "13 Malicious NuGet Packages Turn Fake .NET Job Assessments Into Malware Delivery Traps",
+      "published": "2026-11-26"
+    }
+  ],
+  "notes": "Socket said WinUI.Button 1.0.0 was still listed when it published, while The Hacker News says all packages have been deleted. Socket noted similarities to North Korean and Iranian recruitment campaigns but found no shared indicators or code, so there is no attribution."
+}
