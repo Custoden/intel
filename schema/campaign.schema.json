@@ -38,7 +38,7 @@
         "properties": {
           "kind": { "enum": ["npm", "pypi", "rubygems", "crates", "go", "nuget", "maven", "packagist", "docker", "huggingface", "github-action", "vscode-extension", "open-vsx-extension", "browser-extension", "mcp-server"] },
           "name": { "type": "string" },
-          "versions": { "type": "array", "items": { "type": "string" }, "description": "Malicious versions, tags or commits. Empty when every version is malicious." },
+          "versions": { "type": "array", "items": { "type": "string" }, "description": "Malicious versions, tags or commits. Empty when every version is malicious, or when `affected_note` says where the full list is." },
           "source": { "type": "string", "format": "uri" }
         }
       }
