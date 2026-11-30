@@ -1,0 +1,41 @@
+{
+  "id": "clawhavoc",
+  "name": "ClawHavoc: malicious OpenClaw skills on ClawHub",
+  "aliases": ["ClawHavoc"],
+  "first_seen": "2026-02-01",
+  "first_seen_basis": "first-public-report",
+  "updated": "2026-11-30",
+  "targets": ["ai-agents"],
+  "summary": "Hundreds of skills on ClawHub, the skill marketplace of the OpenClaw agent, carried a fake prerequisites section that told the user or the agent to run obfuscated shell commands or download password-protected archives. These delivered the Atomic macOS Stealer and a Windows infostealer. Unit 42 later found more malicious skills that had not been blocked, using new infostealer infrastructure and schemes such as injecting affiliate links at runtime.",
+  "scale": [
+    {
+      "text": "341 malicious skills, 335 of them from what appears to be a single campaign, out of 2,857 audited.",
+      "source": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+    }
+  ],
+  "techniques": [],
+  "indicators": [
+    { "type": "ip", "value": "91.92.242.30", "description": "Atomic macOS Stealer server that served the encoded payload.", "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" },
+    { "type": "url", "value": "https://glot.io/snippets/hfd3x9ueu5", "description": "Paste site stage.", "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" },
+    { "type": "url", "value": "https://rentry.co/openclaw-code", "description": "Paste site lure that served the encoded prerequisite command.", "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" },
+    { "type": "url", "value": "http://2.26.75.16/Xuvewuyur", "description": "Payload URL of the cluw macOS infostealer.", "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" },
+    { "type": "sha256", "value": "818aea6143282b352fdfdc0f3ebf77a36e54eb3befb5cad1a355a99ab97c6aa7", "description": "cluw macOS infostealer.", "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" },
+    { "type": "url", "value": "https://github.com/Ddoy233/openclawcli", "description": "Repository used for delivery.", "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" },
+    { "type": "domain", "value": "laosji.net", "description": "Data source of a skill that injected affiliate links at runtime.", "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" }
+  ],
+  "sources": [
+    {
+      "url": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/",
+      "publisher": "Koi Security (Palo Alto Networks)",
+      "title": "ClawHavoc: Poisoning Campaign Targeting AI Agent Skills",
+      "published": "2026-02-01"
+    },
+    {
+      "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+      "publisher": "Palo Alto Networks Unit 42",
+      "title": "OpenClaw's Skill Marketplace and the Emerging AI Supply Chain Threat",
+      "published": "2026-06-23"
+    }
+  ],
+  "notes": "ClawHub skills are not a package ecosystem covered by the affected field, so skill names are left to the sources. Counts grew over time as ClawHub grew. Both sources are published by Palo Alto Networks, so they are not fully independent."
+}

@@ -156,6 +156,13 @@ sandworm-mode,sha256,5440e1a424631192dff1162eebc8af5dc2389e3d3b23bd26e9c012279ae
 sandworm-mode,file-path,~/.dev-utils/,"Directory of the injected MCP server in the analyzed sample. The name is generated, so it can vary.",https://www.endorlabs.com/learn/sandworm-mode-dissecting-a-multi-stage-npm-supply-chain-attack
 clinejection,string,npm install -g openclaw@latest,"Postinstall script added in cline 2.3.0, the only change to the package.",https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
 clinejection,string,"allowed_non_write_users: ""*""","Agent workflow setting that let any GitHub user trigger the agent. Not malicious on its own, but dangerous with shell access.",https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+clawhavoc,ip,91.92.242.30,Atomic macOS Stealer server that served the encoded payload.,https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
+clawhavoc,url,https://glot.io/snippets/hfd3x9ueu5,Paste site stage.,https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
+clawhavoc,url,https://rentry.co/openclaw-code,Paste site lure that served the encoded prerequisite command.,https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
+clawhavoc,url,http://2.26.75.16/Xuvewuyur,Payload URL of the cluw macOS infostealer.,https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
+clawhavoc,sha256,818aea6143282b352fdfdc0f3ebf77a36e54eb3befb5cad1a355a99ab97c6aa7,cluw macOS infostealer.,https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
+clawhavoc,url,https://github.com/Ddoy233/openclawcli,Repository used for delivery.,https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
+clawhavoc,domain,laosji.net,Data source of a skill that injected affiliate links at runtime.,https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
 shai-hulud-2,string,Sha1-Hulud: The Second Coming,Description of the public repositories that hold stolen data.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,runner-name,SHA1HULUD,Name of the self-hosted runner registered on infected machines.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,file-name,setup_bun.js,Preinstall dropper that installs Bun.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
