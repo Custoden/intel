@@ -1,0 +1,41 @@
+{
+  "id": "editor-agent-config-persistence",
+  "name": "Persistence through editor and AI agent configuration files",
+  "description": "Attackers commit or install configuration that editors and AI agents run automatically, such as VS Code tasks that run when a folder opens and Claude Code session hooks. The code then runs whenever someone opens the project, even after the original package is removed. Mini Shai-Hulud installed hooks in Claude Code and VS Code, Contagious Interview repositories run a task once the folder is trusted, and SafeDep reported npm packages that ship Claude Code hooks.",
+  "defenses": [
+    "Open unfamiliar repositories in Restricted Mode, where tasks do not run, and set task.allowAutomaticTasks to off.",
+    "Review project-level agent settings and hooks before trusting a folder, and use managed settings to control which hooks are allowed."
+  ],
+  "references": [
+    {
+      "url": "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem",
+      "title": "TeamPCP's Mini Shai-Hulud Is Back: A Self-Spreading Supply Chain Attack Compromises TanStack npm Packages"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews/",
+      "title": "Contagious Interview: Malware delivered through fake developer job interviews"
+    },
+    {
+      "url": "https://safedep.io/blog/malicious-npm-packages-claude-code-hooks",
+      "title": "Malicious npm Packages Backdoor Claude Code Sessions"
+    },
+    {
+      "url": "https://code.visualstudio.com/docs/debugtest/tasks",
+      "title": "VS Code Docs: Integrate with External Tools via Tasks"
+    },
+    {
+      "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+      "title": "VS Code Docs: Workspace Trust"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/security",
+      "title": "Claude Code Docs: Security"
+    }
+  ],
+  "mappings": {
+    "attack": [
+      "T1195.001"
+    ],
+    "owasp_cicd": []
+  }
+}

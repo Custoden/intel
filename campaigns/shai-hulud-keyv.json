@@ -13,7 +13,7 @@
       "source": "https://research.jfrog.com/post/shai-hulud-is-back-august/"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts", "maintainer-account-takeover", "self-propagating-worm"],
+  "techniques": ["npm-install-lifecycle-scripts", "maintainer-account-takeover", "self-propagating-worm", "editor-agent-config-persistence"],
   "affected": [
     { "kind": "npm", "name": "keyv", "versions": ["6.0.0"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
     { "kind": "npm", "name": "cacheable", "versions": ["2.5.1"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
