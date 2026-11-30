@@ -1,0 +1,31 @@
+{
+  "id": "dependency-confusion",
+  "name": "Dependency confusion",
+  "description": "Attackers publish packages to a public registry under names or scopes that organizations use internally, so a resolver that checks the public registry installs the attacker copy instead of the private one. In 2026, hundreds of npm packages squatted on private scopes in the moika.tech campaign.",
+  "defenses": [
+    "Register your private scope on the public registry, and configure scoped registries so internal names resolve only from your private registry.",
+    "Follow the OWASP guidance on dependency chain abuse."
+  ],
+  "references": [
+    {
+      "url": "https://www.ossprey.com/blog/moika-tech-dependency-confusion",
+      "title": "Inside the moika.tech Dependency Confusion Campaign"
+    },
+    {
+      "url": "https://docs.npmjs.com/cli/v11/using-npm/config",
+      "title": "npm Docs: Config"
+    },
+    {
+      "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse",
+      "title": "CICD-SEC-3: Dependency Chain Abuse"
+    }
+  ],
+  "mappings": {
+    "attack": [
+      "T1195.001"
+    ],
+    "owasp_cicd": [
+      "CICD-SEC-3"
+    ]
+  }
+}
