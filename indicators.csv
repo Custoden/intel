@@ -14,6 +14,16 @@ wfx-loot,string,b42d70a7aab9140ca19e8249,Campaign token value.,https://www.aikid
 wfx-loot,string,wfx-loot-,Prefix of the workflow artifact name.,https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
 wfx-loot,string,WFX-BEGIN,Marker in step summaries.,https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
 wfx-loot,branch,wfx-docs,Branch used by the campaign.,https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
+polinrider-adminide-stack,wallet,0x1eef0849eda15d87f64e51c73c8442cf3c8bcef3,Ethereum wallet whose transactions encode the server address.,https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages
+polinrider-adminide-stack,ip,95.135.181.151,"Server advertised through the wallet in early November 2026, plain HTTP on port 443.",https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,ip,166.88.134.75,Earlier server decoded from the wallet history.,https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,ip,103.179.143.219,Earlier server decoded from the wallet history.,https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,ip,23.27.13.72,Earlier server decoded from the wallet history.,https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,string,Sec-V: A10-npm_inject,HTTP header sent with payload requests.,https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,string,/*M260630A*/,Marker appended to npm's lib/cli.js by the trojan.,https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,string,/*NPM_WS_SHIM*/,Marker in the npm-cli.js shim written on Windows.,https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,sha256,c4b3cea95faf1294294285dd17b9e64fec6df8ad129204e7259868d4af4734f7,"Decoded first stage, first variant.",https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
+polinrider-adminide-stack,sha256,c963e920baa12f4a5ea2be53bc4640d29263b247665a90846738ac64ff0e1911,"Decoded first stage, second variant.",https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
 litellm-1-107-0,domain,www.litellm.dev,Exfiltration domain.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
 litellm-1-107-0,url,http://www.litellm.dev/healthcheck,Exfiltration URL.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
 litellm-1-107-0,url,https://raw.githubusercontent.com/letters9813/pythonclient-test/main/domain.txt,Dead drop the loader reads to find its server.,https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/

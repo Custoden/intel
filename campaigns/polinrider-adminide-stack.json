@@ -1,0 +1,56 @@
+{
+  "id": "polinrider-adminide-stack",
+  "name": "PolinRider loader in hijacked @adminide-stack packages",
+  "aliases": ["PolinRider"],
+  "first_seen": "2026-11-03",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["npm", "vscode-extensions"],
+  "summary": "Two npm accounts published malicious versions of dormant @adminide-stack and related packages with an obfuscated loader that runs when the package is required, without an install script. The loader looks up the latest transaction from a hardcoded Ethereum wallet, decodes the server address from it, and downloads and runs encoded JavaScript. The second stage installs a Node remote access trojan that persists by patching npm's lib/cli.js and startup files of editors and desktop apps, including VS Code and Cursor.",
+  "scale": [
+    {
+      "text": "12 affected releases across 10 hijacked packages.",
+      "source": "https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "npm", "name": "@adminide-stack/utils", "versions": ["0.0.16-129", "0.0.16-130"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "@adminide-stack/client-redux", "versions": ["0.0.16-18"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "server-hemera-mongo", "versions": ["0.0.15", "0.0.16"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "@adminide-stack/health-api-server", "versions": ["0.0.18-alpha.465"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "@adminide-stack/user-activity-browser", "versions": ["1.1.3-alpha.114"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "@adminide-stack/forms-core", "versions": ["5.1.9-alpha.3"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "@adminide-stack/yantra-help-browser", "versions": ["12.0.194"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "cdeops", "versions": ["13.5.31"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "@cdmbase/wiki-browser", "versions": ["12.0.18-alpha.53"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "kind": "npm", "name": "@pubngo-stack/help-browser", "versions": ["12.0.23-alpha.3"], "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" }
+  ],
+  "indicators": [
+    { "type": "wallet", "value": "0x1eef0849eda15d87f64e51c73c8442cf3c8bcef3", "description": "Ethereum wallet whose transactions encode the server address.", "source": "https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages" },
+    { "type": "ip", "value": "95.135.181.151", "description": "Server advertised through the wallet in early November 2026, plain HTTP on port 443.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "ip", "value": "166.88.134.75", "description": "Earlier server decoded from the wallet history.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "ip", "value": "103.179.143.219", "description": "Earlier server decoded from the wallet history.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "ip", "value": "23.27.13.72", "description": "Earlier server decoded from the wallet history.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "string", "value": "Sec-V: A10-npm_inject", "description": "HTTP header sent with payload requests.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "string", "value": "/*M260630A*/", "description": "Marker appended to npm's lib/cli.js by the trojan.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "string", "value": "/*NPM_WS_SHIM*/", "description": "Marker in the npm-cli.js shim written on Windows.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "sha256", "value": "c4b3cea95faf1294294285dd17b9e64fec6df8ad129204e7259868d4af4734f7", "description": "Decoded first stage, first variant.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" },
+    { "type": "sha256", "value": "c963e920baa12f4a5ea2be53bc4640d29263b247665a90846738ac64ff0e1911", "description": "Decoded first stage, second variant.", "source": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/" }
+  ],
+  "sources": [
+    {
+      "url": "https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/",
+      "publisher": "Greenflagged",
+      "title": "@adminide-stack npm compromise: an Ethereum dead drop that leads to a Node RAT persisting through npm and editor startup files",
+      "published": "2026-11-03"
+    },
+    {
+      "url": "https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages",
+      "publisher": "Sonatype",
+      "title": "PolinRider Loader Reappears in Hijacked npm Packages",
+      "published": "2026-11-04"
+    }
+  ],
+  "notes": "Sonatype links this to PolinRider because the wallet, server and paths match an earlier PolinRider report. Neither source attributes PolinRider to a known threat actor. Greenflagged notes that four of the five releases from November 4 are ES modules, where the loader fails before running."
+}
