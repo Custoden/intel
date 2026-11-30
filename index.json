@@ -1953,7 +1953,8 @@
       "techniques": [
         "publish-token-theft",
         "self-propagating-worm",
-        "pull-request-target-pwn-request"
+        "pull-request-target-pwn-request",
+        "ci-cache-poisoning"
       ],
       "affected": [
         {
@@ -3350,7 +3351,8 @@
       ],
       "techniques": [
         "npm-install-lifecycle-scripts",
-        "publish-token-theft"
+        "publish-token-theft",
+        "ci-cache-poisoning"
       ],
       "affected": [
         {
@@ -4317,6 +4319,46 @@
         ],
         "owasp_cicd": [
           "CICD-SEC-3",
+          "CICD-SEC-9"
+        ]
+      }
+    },
+    {
+      "id": "ci-cache-poisoning",
+      "name": "CI cache poisoning",
+      "description": "Code running in a low-privilege workflow writes poisoned entries into a shared CI cache. A later privileged workflow, such as a release job, restores the cache and runs the attacker's code with release credentials. Ultralytics and TanStack were compromised this way, and Adnan Khan showed the same path in Cline's workflows.",
+      "defenses": [
+        "On GitHub, runs from low-trust triggers get read-only access to the default branch cache. Do not opt them back into write access, and use actions/cache/restore in low-trust workflows.",
+        "Do not use caching in release builds."
+      ],
+      "references": [
+        {
+          "url": "https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/",
+          "title": "Supply-chain attack analysis: Ultralytics"
+        },
+        {
+          "url": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem",
+          "title": "Postmortem: TanStack npm supply-chain compromise"
+        },
+        {
+          "url": "https://adnanthekhan.com/posts/clinejection/",
+          "title": "Clinejection: Compromising Cline's Production Releases just by Prompting an Issue Triager"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
+          "title": "GitHub Docs: Dependency caching reference"
+        },
+        {
+          "url": "https://docs.npmjs.com/trusted-publishers",
+          "title": "npm Docs: Trusted publishing for npm packages"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1195.002"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-4",
           "CICD-SEC-9"
         ]
       }
