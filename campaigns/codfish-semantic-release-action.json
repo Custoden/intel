@@ -13,7 +13,7 @@
       "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets"
     }
   ],
-  "techniques": [],
+  "techniques": ["actions-tag-hijacking"],
   "affected": [
     {
       "kind": "github-action",

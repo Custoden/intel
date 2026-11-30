@@ -1377,7 +1377,9 @@
           "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "actions-tag-hijacking"
+      ],
       "affected": [
         {
           "kind": "github-action",
@@ -1853,7 +1855,9 @@
           "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "actions-tag-hijacking"
+      ],
       "affected": [
         {
           "kind": "github-action",
@@ -2434,7 +2438,8 @@
       ],
       "techniques": [
         "python-startup-hooks-pth",
-        "publish-token-theft"
+        "publish-token-theft",
+        "actions-tag-hijacking"
       ],
       "affected": [
         {
@@ -4224,7 +4229,9 @@
           "source": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "actions-tag-hijacking"
+      ],
       "affected": [
         {
           "kind": "github-action",
@@ -4265,6 +4272,55 @@
     }
   ],
   "techniques": [
+    {
+      "id": "actions-tag-hijacking",
+      "name": "GitHub Actions tag hijacking",
+      "description": "An attacker with write access to an action repository moves existing version tags to a malicious commit. Every workflow that references the action by tag runs the new code on its next run, with no change on the user side. This happened to tj-actions/changed-files, reviewdog/action-setup, aquasecurity/trivy-action and setup-trivy, actions-cool/issues-helper and codfish/semantic-release-action.",
+      "defenses": [
+        "Pin actions to full-length commit SHAs instead of tags.",
+        "If you maintain an action, turn on immutable releases so published tags cannot be moved.",
+        "Restrict which actions can run with an allow list."
+      ],
+      "references": [
+        {
+          "url": "https://www.stepsecurity.io/blog/harden-runner-detection-tj-actions-changed-files-action-is-compromised",
+          "title": "Harden-Runner detection: tj-actions/changed-files action is compromised"
+        },
+        {
+          "url": "https://www.wiz.io/blog/new-github-action-supply-chain-attack-reviewdog-action-setup",
+          "title": "GitHub Action supply chain attack: reviewdog/action-setup"
+        },
+        {
+          "url": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23",
+          "title": "Trivy ecosystem supply chain temporarily compromised"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials",
+          "title": "actions-cool/issues-helper GitHub Action Compromised: All Tags Point to Imposter Commit That Exfiltrates CI/CD Credentials"
+        },
+        {
+          "url": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets",
+          "title": "Compromised GitHub action codfish/semantic-release-action steals CI/CD secrets"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "title": "GitHub Docs: Secure use reference"
+        },
+        {
+          "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases",
+          "title": "GitHub Docs: Immutable releases"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1195.001"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-3",
+          "CICD-SEC-9"
+        ]
+      }
+    },
     {
       "id": "dependency-confusion",
       "name": "Dependency confusion",
