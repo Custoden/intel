@@ -1,10 +1,11 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 export const ROOT = new URL('..', import.meta.url).pathname
 
 /** @param {string} dir */
 export function loadDir(dir) {
+  if (!existsSync(join(ROOT, dir))) return []
   return readdirSync(join(ROOT, dir))
     .filter((f) => f.endsWith('.json'))
     .sort()
