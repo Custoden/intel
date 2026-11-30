@@ -18,7 +18,8 @@
         }
       ],
       "techniques": [
-        "python-startup-hooks-pth"
+        "python-startup-hooks-pth",
+        "secret-exfiltration-web-services"
       ],
       "affected": [
         {
@@ -121,7 +122,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "secret-exfiltration-web-services"
       ],
       "affected": [
         {
@@ -1465,7 +1467,8 @@
       ],
       "techniques": [
         "python-startup-hooks-pth",
-        "maintainer-account-takeover"
+        "maintainer-account-takeover",
+        "secret-exfiltration-web-services"
       ],
       "affected": [
         {
@@ -1954,7 +1957,8 @@
         "publish-token-theft",
         "self-propagating-worm",
         "pull-request-target-pwn-request",
-        "ci-cache-poisoning"
+        "ci-cache-poisoning",
+        "secret-exfiltration-web-services"
       ],
       "affected": [
         {
@@ -3504,7 +3508,8 @@
       ],
       "techniques": [
         "npm-install-lifecycle-scripts",
-        "self-propagating-worm"
+        "self-propagating-worm",
+        "secret-exfiltration-web-services"
       ],
       "affected_note": "Datadog publishes a validated list of affected packages and versions in its indicators-of-compromise repository, linked from its analysis.",
       "indicators": [
@@ -3737,7 +3742,8 @@
       "techniques": [
         "npm-install-lifecycle-scripts",
         "publish-token-theft",
-        "self-propagating-worm"
+        "self-propagating-worm",
+        "secret-exfiltration-web-services"
       ],
       "affected": [
         {
@@ -4049,7 +4055,8 @@
         }
       ],
       "techniques": [
-        "maintainer-account-takeover"
+        "maintainer-account-takeover",
+        "secret-exfiltration-web-services"
       ],
       "indicators": [
         {
@@ -4147,7 +4154,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "secret-exfiltration-web-services"
       ],
       "affected": [
         {
@@ -4604,6 +4612,47 @@
         ],
         "owasp_cicd": [
           "CICD-SEC-3"
+        ]
+      }
+    },
+    {
+      "id": "secret-exfiltration-web-services",
+      "name": "Secret exfiltration to webhooks, public repositories and HTTP endpoints",
+      "description": "Stolen secrets leave through ordinary web traffic: request-catcher services such as webhook.site, public GitHub repositories created in the victim account, or plain HTTP POST requests to attacker domains. The traffic looks like normal developer and CI activity. Nx and Shai-Hulud used webhooks, s1ngularity uploaded secrets to repositories in victim accounts, and GhostAction posted them to a remote endpoint.",
+      "defenses": [
+        "Block outbound connections to known exfiltration services, and audit for public repositories created unexpectedly under your accounts.",
+        "Limit token permissions so a stolen GITHUB_TOKEN cannot create repositories or push code."
+      ],
+      "references": [
+        {
+          "url": "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c",
+          "title": "Malicious versions of Nx and some supporting plugins were published"
+        },
+        {
+          "url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+          "title": "Widespread Supply Chain Compromise Impacting npm Ecosystem"
+        },
+        {
+          "url": "https://www.wiz.io/blog/s1ngularity-supply-chain-attack",
+          "title": "s1ngularity: supply chain attack leaks secrets on GitHub: everything you need to know"
+        },
+        {
+          "url": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/",
+          "title": "The GhostAction Campaign: 3,325 Secrets Stolen Through Compromised GitHub Workflows"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "title": "GitHub Docs: Secure use reference"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1567.004",
+          "T1567.001"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-6",
+          "CICD-SEC-10"
         ]
       }
     },

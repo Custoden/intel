@@ -17,7 +17,7 @@
       "source": "https://www.ox.security/blog/thousands-of-github-accounts-hijacked-with-wfx-loot-ci-secret-stealing-malware-via-github-actions-npm/"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts"],
+  "techniques": ["npm-install-lifecycle-scripts", "secret-exfiltration-web-services"],
   "affected": [
     { "kind": "packagist", "name": "digitalelvis/neuronai-studio", "versions": ["3.14.3"], "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
     { "kind": "go", "name": "github.com/onuragtas/docker-env", "versions": ["v1.0.278", "v1.0.280"], "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" }

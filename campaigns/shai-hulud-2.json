@@ -17,7 +17,7 @@
       "source": "https://www.sumologic.com/blog/detect-sha1-hulud"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts", "self-propagating-worm"],
+  "techniques": ["npm-install-lifecycle-scripts", "self-propagating-worm", "secret-exfiltration-web-services"],
   "affected_note": "Datadog publishes a validated list of affected packages and versions in its indicators-of-compromise repository, linked from its analysis.",
   "indicators": [
     {

@@ -13,7 +13,7 @@
       "source": "https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts"],
+  "techniques": ["npm-install-lifecycle-scripts", "secret-exfiltration-web-services"],
   "affected": [
     {
       "kind": "npm",
