@@ -114,6 +114,11 @@ shai-hulud-2,string,Sha1-Hulud: The Second Coming,Description of the public repo
 shai-hulud-2,runner-name,SHA1HULUD,Name of the self-hosted runner registered on infected machines.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,file-name,setup_bun.js,Preinstall dropper that installs Bun.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,file-name,bun_environment.js,Obfuscated payload run with Bun.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+contagious-interview-npm,domain,logkit-tau.vercel.app,Remote code loader endpoint of dev-log-core (April 2026).,https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems
+contagious-interview-npm,domain,apachelicense.vercel.app,Staging infrastructure shared across ecosystems (April 2026).,https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems
+contagious-interview-npm,ip,66.45.225.94,Second infrastructure cluster (April 2026).,https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems
+contagious-interview-npm,url,http://fashdefi.store:6168/defy/v7,Server endpoint from the 2025 wave.,https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages
+contagious-interview-npm,ip,135.181.123.177,Server address from the 2025 wave.,https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages
 shai-hulud,workflow-file,.github/workflows/shai-hulud-workflow.yml,Workflow pushed to accessible repositories to exfiltrate their secrets.,https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised
 shai-hulud,branch,shai-hulud,Branch the workflow was pushed to.,https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised
 shai-hulud,url,https://webhook.site/bb8ca5f6-4175-45d2-b042-fc9ebb8170b7,Collector the injected workflow sent repository secrets to.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack

@@ -2594,6 +2594,100 @@
       "notes": "Datadog counted over 14,000 affected GitHub repositories, while Sumo Logic reported over 25,000 exfiltration repositories. The counts measure different things at different times."
     },
     {
+      "id": "contagious-interview-npm",
+      "name": "Contagious Interview malicious packages",
+      "aliases": [
+        "Contagious Interview",
+        "FAMOUS CHOLLIMA"
+      ],
+      "first_seen": "2025-10-10",
+      "first_seen_basis": "first-public-report",
+      "updated": "2026-11-30",
+      "targets": [
+        "npm",
+        "pypi",
+        "go",
+        "crates",
+        "packagist"
+      ],
+      "summary": "An ongoing North Korean operation that uses fake recruiters and coding tests to get developers to install malicious packages. The packages are loaders that run at install or import and fetch further stages, such as BeaverTail and InvisibleFerret, to steal credentials, browser data and cryptocurrency wallets. The operators keep publishing from new throwaway accounts, and in 2026 spread from npm to PyPI, Go, crates.io and Packagist.",
+      "scale": [
+        {
+          "text": "Since July 14, 2025, more than 338 malicious packages with over 50,000 cumulative downloads.",
+          "source": "https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "npm",
+          "name": "dev-log-core",
+          "versions": [],
+          "source": "https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems"
+        },
+        {
+          "kind": "npm",
+          "name": "logger-base",
+          "versions": [],
+          "source": "https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems"
+        },
+        {
+          "kind": "npm",
+          "name": "logkitx",
+          "versions": [],
+          "source": "https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems"
+        }
+      ],
+      "affected_note": "A small sample. Socket tracks well over a thousand packages tied to this operation.",
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "logkit-tau.vercel.app",
+          "description": "Remote code loader endpoint of dev-log-core (April 2026).",
+          "source": "https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems"
+        },
+        {
+          "type": "domain",
+          "value": "apachelicense.vercel.app",
+          "description": "Staging infrastructure shared across ecosystems (April 2026).",
+          "source": "https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems"
+        },
+        {
+          "type": "ip",
+          "value": "66.45.225.94",
+          "description": "Second infrastructure cluster (April 2026).",
+          "source": "https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems"
+        },
+        {
+          "type": "url",
+          "value": "http://fashdefi.store:6168/defy/v7",
+          "description": "Server endpoint from the 2025 wave.",
+          "source": "https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages"
+        },
+        {
+          "type": "ip",
+          "value": "135.181.123.177",
+          "description": "Server address from the 2025 wave.",
+          "source": "https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://socket.dev/blog/north-korea-contagious-interview-campaign-338-malicious-npm-packages",
+          "publisher": "Socket",
+          "title": "North Korea's Contagious Interview Campaign Escalates: 338 Malicious npm Packages, 50,000 Downloads",
+          "published": "2025-10-10"
+        },
+        {
+          "url": "https://socket.dev/blog/contagious-interview-campaign-spreads-across-5-ecosystems",
+          "publisher": "Socket",
+          "title": "North Korea's Contagious Interview Campaign Spreads Across 5 Ecosystems, Delivering Staged RAT Payloads",
+          "published": "2026-04-07"
+        }
+      ],
+      "notes": "This is a long-running operation rather than one event, and first_seen is the date of the earliest report cited here, not the start of the activity. StegaBin is tracked separately. Infrastructure rotates quickly, so older indicators may no longer be in use."
+    },
+    {
       "id": "shai-hulud",
       "name": "Shai-Hulud npm worm",
       "aliases": [],
