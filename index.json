@@ -677,6 +677,222 @@
       "notes": "The native binary was not fully analyzed, so it is described as a backdoor rather than a confirmed stealer. Neither source explains how the maintainer accounts were taken over."
     },
     {
+      "id": "hades-pypi",
+      "name": "Hades PyPI wave",
+      "aliases": [
+        "Miasma"
+      ],
+      "first_seen": "2026-06-07",
+      "first_seen_basis": "first-public-report",
+      "updated": "2026-11-30",
+      "targets": [
+        "pypi"
+      ],
+      "summary": "What looks like a single maintainer account takeover published malicious wheels for 19 PyPI projects. Each shipped a *-setup.pth file that tries to run at Python startup, downloads the Bun JavaScript runtime and runs an obfuscated JavaScript payload named _index.js. A sentinel file, .bun_ran, in the temporary directory stops it from running twice. The payload can commit its encrypted results to public GitHub repositories described as Hades - The End for the Damned.",
+      "scale": [
+        {
+          "text": "37 malicious wheel artifacts across 19 packages.",
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "pypi",
+          "name": "bramin",
+          "versions": [
+            "0.0.2",
+            "0.0.3",
+            "0.0.4"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "cmd2func",
+          "versions": [
+            "0.2.2",
+            "0.2.3"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "coolbox",
+          "versions": [
+            "0.4.1",
+            "0.4.2"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "dynamo-release",
+          "versions": [
+            "1.5.4"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "executor-engine",
+          "versions": [
+            "0.3.4",
+            "0.3.5"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "executor-http",
+          "versions": [
+            "0.1.3",
+            "0.1.4"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "funcdesc",
+          "versions": [
+            "0.2.2",
+            "0.2.3"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "magique",
+          "versions": [
+            "0.6.8",
+            "0.6.9"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "magique-ai",
+          "versions": [
+            "0.4.4",
+            "0.4.5"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "mrbios",
+          "versions": [
+            "0.1.1",
+            "0.1.2"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "napari-ufish",
+          "versions": [
+            "0.0.2",
+            "0.0.3"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "nucbox",
+          "versions": [
+            "0.1.2",
+            "0.1.3"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "okite",
+          "versions": [
+            "0.0.7",
+            "0.0.8"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "pantheon-agents",
+          "versions": [
+            "0.6.1",
+            "0.6.2"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "pantheon-toolsets",
+          "versions": [
+            "0.5.5",
+            "0.5.6"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "spateo-release",
+          "versions": [
+            "1.1.2"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "synago",
+          "versions": [
+            "0.1.1",
+            "0.1.2"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "ufish",
+          "versions": [
+            "0.1.2",
+            "0.1.3"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "kind": "pypi",
+          "name": "uprobe",
+          "versions": [
+            "0.1.3",
+            "0.1.4"
+          ],
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        }
+      ],
+      "indicators": [
+        {
+          "type": "file-name",
+          "value": ".bun_ran",
+          "description": "Sentinel file written to the temporary directory. The same loader is used by other actors.",
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        },
+        {
+          "type": "string",
+          "value": "Hades - The End for the Damned",
+          "description": "Description of the public repositories that receive the payload's results.",
+          "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave",
+          "publisher": "Socket",
+          "title": "Shai-Hulud Descends to Hades: Miasma Worm Campaign Spreads with New PyPI Wave",
+          "published": "2026-06-07"
+        }
+      ],
+      "notes": "Socket notes that in a local CPython reproduction this loader did not automatically find the adjacent _index.js, so the startup hook may not always work. The Flask, Requests and NumPy typosquats reported by GitLab the same week are a separate incident that reuses the same loader; see pypi-shai-hulud-copycat."
+    },
+    {
       "id": "laravel-lang",
       "name": "Laravel-Lang tag rewrite",
       "aliases": [],
