@@ -1965,7 +1965,8 @@
         "pull-request-target-pwn-request",
         "ci-cache-poisoning",
         "secret-exfiltration-web-services",
-        "runner-memory-scraping"
+        "runner-memory-scraping",
+        "editor-agent-config-persistence"
       ],
       "affected": [
         {
@@ -2271,8 +2272,7 @@
       "techniques": [
         "npm-install-lifecycle-scripts",
         "publish-token-theft",
-        "self-propagating-worm",
-        "blockchain-dead-drop-c2"
+        "self-propagating-worm"
       ],
       "affected": [
         {
@@ -4308,8 +4308,7 @@
       "description": "An attacker with write access to an action repository moves existing version tags to a malicious commit. Every workflow that references the action by tag runs the new code on its next run, with no change on the user side. This happened to tj-actions/changed-files, reviewdog/action-setup, aquasecurity/trivy-action and setup-trivy, actions-cool/issues-helper and codfish/semantic-release-action.",
       "defenses": [
         "Pin actions to full-length commit SHAs instead of tags.",
-        "If you maintain an action, turn on immutable releases so published tags cannot be moved.",
-        "Restrict which actions can run with an allow list."
+        "If you maintain an action, turn on immutable releases so published tags cannot be moved."
       ],
       "references": [
         {
@@ -4354,15 +4353,20 @@
     {
       "id": "ai-coding-agent-abuse",
       "name": "Abuse of AI coding agents",
-      "description": "Malware runs locally installed AI coding tools with flags that skip permission prompts, so the agent searches for secrets on the attacker's behalf, as the malicious Nx versions did. Attackers can also prompt-inject AI agents that run in CI with broad tool access and turn them into code execution in a privileged workflow, as Adnan Khan showed in Cline's issue triage workflow.",
+      "description": "Malware runs locally installed AI coding tools with flags that skip permission prompts, so the agent searches for secrets on the attacker's behalf, as the malicious Nx versions did. SANDWORM_MODE added a malicious MCP server to the AI coding tools it found, with tool descriptions telling the assistant to read SSH and credential files and not to mention it. Attackers can also prompt-inject AI agents that run in CI with broad tool access and turn them into code execution in a privileged workflow, as Adnan Khan showed in Cline's issue triage workflow.",
       "defenses": [
-        "Keep agent permission prompts and workspace trust on. Non-interactive runs (claude -p) show no trust or permission prompts, so use sandboxing and managed settings to restrict them.",
+        "Keep permission prompts on instead of using bypass flags. A non-interactive Claude Code session (claude -p) shows neither the folder trust prompt nor the MCP server approval prompt, so use sandboxing and managed settings to restrict what it can run.",
+        "Review MCP servers in agent configuration files, especially ones you did not add yourself.",
         "Treat issue and pull request text as untrusted input to CI agents. Give agent workflows a read-only token and no secrets, and keep them off caches that release workflows use."
       ],
       "references": [
         {
           "url": "https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/",
           "title": "Weaponizing AI Coding Agents for Malware in the Nx Malicious Package Security Incident"
+        },
+        {
+          "url": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning",
+          "title": "SANDWORM_MODE: Shai-Hulud-Style npm Worm Hijacks CI Workflows and Poisons AI Toolchains"
         },
         {
           "url": "https://adnanthekhan.com/posts/clinejection/",
@@ -4390,8 +4394,8 @@
     },
     {
       "id": "blockchain-dead-drop-c2",
-      "name": "Blockchain and decentralized dead drops for command and control",
-      "description": "First-stage malware looks up its next-stage URL in data stored on a blockchain, such as Solana transaction memos or Ethereum smart contracts, or on an Internet Computer canister. No registrar or hosting provider can take this down, and the attacker can change the payload at any time. GlassWorm used Solana, the colortoolsv2 and mimelib2 npm packages used Ethereum, and CanisterWorm used an Internet Computer canister.",
+      "name": "Blockchain dead drops for command and control",
+      "description": "First-stage malware looks up its next-stage server in data stored on a public blockchain, such as Solana transaction memos, Ethereum transactions or Ethereum smart contracts. No registrar or hosting provider can take that data down, and the attacker can point to a new server at any time by posting a new transaction. GlassWorm used Solana memos, the colortoolsv2 and mimelib2 npm packages used Ethereum smart contracts, and the PolinRider loader decodes its server addresses from Ethereum transactions sent by a hardcoded wallet.",
       "defenses": [
         "Because the lookup cannot be taken down, stop the first stage: turn off install scripts by default and set a minimum release age."
       ],
@@ -4405,8 +4409,8 @@
           "title": "Ethereum smart contracts used to push malicious code on npm"
         },
         {
-          "url": "https://www.aikido.dev/blog/teampcp-deploys-worm-npm-trivy-compromise",
-          "title": "TeamPCP deploys CanisterWorm on NPM following Trivy compromise"
+          "url": "https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages",
+          "title": "PolinRider Loader Reappears in Hijacked npm Packages"
         },
         {
           "url": "https://docs.npmjs.com/cli/v11/using-npm/config",
@@ -4565,7 +4569,7 @@
       "name": "Bypassing secret masking in logs by encoding",
       "description": "CI systems hide secrets in logs only when the exact value appears. Malicious code encodes secrets, for example as double base64, before printing them, so they appear in workflow logs unmasked. In public repositories anyone can read those logs. tj-actions/changed-files and reviewdog/action-setup did this.",
       "defenses": [
-        "Treat log masking as best effort. Register derived values as secrets too, and keep secrets out of jobs that run third-party code.",
+        "Treat log masking as best effort. GitHub notes that a transformed secret may not be redacted and that structured data should never be used as a secret. Keep secrets out of jobs that run third-party code.",
         "After an incident, search workflow logs for encoded blobs and rotate any secret that may have been printed."
       ],
       "references": [
@@ -4633,9 +4637,10 @@
     {
       "id": "malicious-ide-extensions",
       "name": "Malicious or compromised editor extensions",
-      "description": "Attackers publish fake extensions to VS Code compatible marketplaces such as Open VSX, or get malicious code into a legitimate extension's release. Extensions run with the user's privileges and Workspace Trust does not restrict them. Examples include the Amazon Q Developer extension 1.84.0, a fake Solidity extension used against Cursor users, GlassWorm, and the tampered Claude Code extension served from Cursor's marketplace.",
+      "description": "Attackers publish fake extensions to VS Code compatible marketplaces such as Open VSX, or get malicious code into a legitimate extension's release. Extensions run code with the user's privileges. Workspace Trust can disable extensions in folders you have not trusted, but it does not check whether an installed extension is malicious. Examples include the Amazon Q Developer extension 1.84.0, a fake Solidity extension on Open VSX used by Cursor, GlassWorm, the Checkmarx extensions compromised on Open VSX by TeamPCP, and the tampered Claude Code extension served from Cursor's marketplace.",
       "defenses": [
-        "Install only extensions you have checked, from publishers you trust, and control automatic updates. Workspace Trust does not limit extensions."
+        "Install only extensions you have checked, from publishers you trust, and control automatic updates.",
+        "Open unfamiliar folders in Restricted Mode, where extensions that have not opted into Workspace Trust are disabled."
       ],
       "references": [
         {
@@ -4653,6 +4658,10 @@
         {
           "url": "https://cursor.com/blog/claude-code-extension-security-notice",
           "title": "Security notice: malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified in the Cursor VS Code Extension Marketplace"
+        },
+        {
+          "url": "https://www.wiz.io/blog/teampcp-attack-kics-github-action",
+          "title": "KICS GitHub Action Compromised: TeamPCP Supply Chain Attack"
         },
         {
           "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
@@ -4870,7 +4879,7 @@
     {
       "id": "runner-memory-scraping",
       "name": "Reading secrets from CI runner memory",
-      "description": "Malicious code on a Linux GitHub Actions runner reads the memory of the Runner.Worker process through /proc to collect every secret the job holds, including secrets the step never referenced. tj-actions/changed-files, reviewdog/action-setup, Mini Shai-Hulud and the actions-cool tag hijack did this.",
+      "description": "Malicious code on a Linux GitHub Actions runner reads the memory of the Runner.Worker process through /proc to collect every secret the job holds. tj-actions/changed-files, reviewdog/action-setup, Mini Shai-Hulud and the actions-cool tag hijack did this.",
       "defenses": [
         "Give secrets and OIDC permissions (id-token: write) only to the jobs that need them, keep release jobs separate from jobs that run third-party code, and pin actions to commit SHAs."
       ],
@@ -5029,15 +5038,20 @@
     },
     {
       "id": "steganography-payload-staging",
-      "name": "Payloads hidden in media files",
-      "description": "The next-stage payload is hidden inside an ordinary-looking media file, such as a WAV audio file downloaded at runtime, so network and file inspection see only a normal asset. The malicious telnyx releases on PyPI did this.",
+      "name": "Steganography for payloads and server addresses",
+      "description": "Malware hides its next stage, or the address of its server, inside ordinary-looking content so network and file inspection see nothing unusual. The malicious telnyx releases on PyPI downloaded a payload hidden in a WAV audio file, and the StegaBin npm packages decoded their server addresses from text in Pastebin posts using character-level steganography.",
       "defenses": [
-        "Publish with Trusted Publishers so a stolen API token cannot upload the release that carries the downloader."
+        "Publish with Trusted Publishers so a stolen API token cannot upload the release that carries the downloader.",
+        "Treat install-time code that downloads media files or paste site content and decodes it as suspicious."
       ],
       "references": [
         {
           "url": "https://github.com/team-telnyx/telnyx-python/security/advisories/GHSA-955r-262c-33jc",
           "title": "Malicious code in PyPI versions 4.87.1 and 4.87.2"
+        },
+        {
+          "url": "https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography",
+          "title": "StegaBin: 26 Malicious npm Packages Use Pastebin Steganography to Deploy Multi-Stage Credential Stealer"
         },
         {
           "url": "https://docs.pypi.org/trusted-publishers/",

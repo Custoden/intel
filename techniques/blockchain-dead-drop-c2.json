@@ -1,7 +1,7 @@
 {
   "id": "blockchain-dead-drop-c2",
-  "name": "Blockchain and decentralized dead drops for command and control",
-  "description": "First-stage malware looks up its next-stage URL in data stored on a blockchain, such as Solana transaction memos or Ethereum smart contracts, or on an Internet Computer canister. No registrar or hosting provider can take this down, and the attacker can change the payload at any time. GlassWorm used Solana, the colortoolsv2 and mimelib2 npm packages used Ethereum, and CanisterWorm used an Internet Computer canister.",
+  "name": "Blockchain dead drops for command and control",
+  "description": "First-stage malware looks up its next-stage server in data stored on a public blockchain, such as Solana transaction memos, Ethereum transactions or Ethereum smart contracts. No registrar or hosting provider can take that data down, and the attacker can point to a new server at any time by posting a new transaction. GlassWorm used Solana memos, the colortoolsv2 and mimelib2 npm packages used Ethereum smart contracts, and the PolinRider loader decodes its server addresses from Ethereum transactions sent by a hardcoded wallet.",
   "defenses": [
     "Because the lookup cannot be taken down, stop the first stage: turn off install scripts by default and set a minimum release age."
   ],
@@ -15,8 +15,8 @@
       "title": "Ethereum smart contracts used to push malicious code on npm"
     },
     {
-      "url": "https://www.aikido.dev/blog/teampcp-deploys-worm-npm-trivy-compromise",
-      "title": "TeamPCP deploys CanisterWorm on NPM following Trivy compromise"
+      "url": "https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages",
+      "title": "PolinRider Loader Reappears in Hijacked npm Packages"
     },
     {
       "url": "https://docs.npmjs.com/cli/v11/using-npm/config",

@@ -13,7 +13,7 @@
       "source": "https://socket.dev/blog/canisterworm-npm-publisher-compromise-deploys-backdoor-across-29-packages"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts", "publish-token-theft", "self-propagating-worm", "blockchain-dead-drop-c2"],
+  "techniques": ["npm-install-lifecycle-scripts", "publish-token-theft", "self-propagating-worm"],
   "affected": [
     { "kind": "npm", "name": "@teale.io/eslint-config", "versions": ["1.8.11", "1.8.12"], "source": "https://www.aikido.dev/blog/teampcp-deploys-worm-npm-trivy-compromise" },
     { "kind": "npm", "name": "@emilgroup/account-sdk", "versions": ["1.41.1", "1.41.2"], "source": "https://socket.dev/blog/canisterworm-npm-publisher-compromise-deploys-backdoor-across-29-packages" },
