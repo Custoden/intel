@@ -1,9 +1,10 @@
 {
   "id": "malicious-ide-extensions",
   "name": "Malicious or compromised editor extensions",
-  "description": "Attackers publish fake extensions to VS Code compatible marketplaces such as Open VSX, or get malicious code into a legitimate extension's release. Extensions run with the user's privileges and Workspace Trust does not restrict them. Examples include the Amazon Q Developer extension 1.84.0, a fake Solidity extension used against Cursor users, GlassWorm, and the tampered Claude Code extension served from Cursor's marketplace.",
+  "description": "Attackers publish fake extensions to VS Code compatible marketplaces such as Open VSX, or get malicious code into a legitimate extension's release. Extensions run code with the user's privileges. Workspace Trust can disable extensions in folders you have not trusted, but it does not check whether an installed extension is malicious. Examples include the Amazon Q Developer extension 1.84.0, a fake Solidity extension on Open VSX used by Cursor, GlassWorm, the Checkmarx extensions compromised on Open VSX by TeamPCP, and the tampered Claude Code extension served from Cursor's marketplace.",
   "defenses": [
-    "Install only extensions you have checked, from publishers you trust, and control automatic updates. Workspace Trust does not limit extensions."
+    "Install only extensions you have checked, from publishers you trust, and control automatic updates.",
+    "Open unfamiliar folders in Restricted Mode, where extensions that have not opted into Workspace Trust are disabled."
   ],
   "references": [
     {
@@ -21,6 +22,10 @@
     {
       "url": "https://cursor.com/blog/claude-code-extension-security-notice",
       "title": "Security notice: malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified in the Cursor VS Code Extension Marketplace"
+    },
+    {
+      "url": "https://www.wiz.io/blog/teampcp-attack-kics-github-action",
+      "title": "KICS GitHub Action Compromised: TeamPCP Supply Chain Attack"
     },
     {
       "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
