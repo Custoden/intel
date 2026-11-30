@@ -4709,6 +4709,34 @@
       }
     },
     {
+      "id": "protestware",
+      "name": "Protestware",
+      "description": "Maintainers of legitimate packages add code that changes behavior for users in certain countries or languages as a political protest, and it reaches every project that takes the update. In 2025, npm packages derived from SweetAlert2 blocked page interaction and played the Ukrainian anthem for Russian-language visitors to Russian and Belarusian sites.",
+      "defenses": [
+        "Use lockfiles and a minimum release age so behavior changes in new versions are reviewed before you adopt them."
+      ],
+      "references": [
+        {
+          "url": "https://socket.dev/blog/protestware-on-npm-targets-russian-language-sites",
+          "title": "Protestware in JavaScript UI Toolkits on npm Target Russian Language Sites"
+        },
+        {
+          "url": "https://socket.dev/blog/protestware-update-28-npm-packages-affected-by-payload-targeting-russian-language-users",
+          "title": "Tracking Protestware Spread: 28 npm Packages Affected by Payload Targeting Russian-Language Users"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/v11/using-npm/config",
+          "title": "npm Docs: Config"
+        }
+      ],
+      "mappings": {
+        "attack": [],
+        "owasp_cicd": [
+          "CICD-SEC-3"
+        ]
+      }
+    },
+    {
       "id": "publish-token-theft",
       "name": "Theft of registry publish tokens and CI credentials",
       "description": "Long-lived registry tokens and CI secrets are stolen from workflows, runners or developer machines and used to publish releases outside the normal release process. Tokens that are not revoked after an incident allow a second wave: Ultralytics was hit twice this way. Nx lost its npm token through a workflow injection, LiteLLM lost its PyPI token to a compromised Trivy action, and GhostAction collected thousands of secrets from injected workflows.",
