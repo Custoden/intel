@@ -1867,6 +1867,204 @@
       "notes": "Socket ties the packages to North Korea's Contagious Interview campaign and assesses the activity as consistent with FAMOUS CHOLLIMA. That is an assessment, not a confirmed attribution."
     },
     {
+      "id": "sandworm-mode",
+      "name": "SANDWORM_MODE",
+      "aliases": [],
+      "first_seen": "2026-02-20",
+      "first_seen_basis": "first-public-report",
+      "updated": "2026-11-30",
+      "targets": [
+        "npm",
+        "github-actions",
+        "mcp",
+        "ai-agents"
+      ],
+      "summary": "Typosquatted npm packages, including look-alikes of Claude Code and OpenClaw, ran a Shai-Hulud-style worm. It harvested npm and GitHub tokens, CI secrets, LLM API keys and crypto material and exfiltrated them over HTTPS, the GitHub API and DNS. It spread by injecting a malicious GitHub Action into workflows, and added a malicious MCP server to AI coding tool configurations, with prompt injection in its tool descriptions telling the assistant to read SSH keys, cloud credentials and .env files.",
+      "scale": [
+        {
+          "text": "At least 19 malicious npm packages, published under two npm publisher aliases.",
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "npm",
+          "name": "claud-code",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "cloude-code",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "cloude",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "opencraw",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "crypto-locale",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "crypto-reader-info",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "detect-cache",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "format-defaults",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "hardhta",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "locale-loader-pro",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "naniod",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "node-native-bridge",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "parse-compat",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "rimarf",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "scan-store",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "secp256",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "suport-color",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "veim",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "kind": "npm",
+          "name": "yarsg",
+          "versions": [],
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        }
+      ],
+      "affected_note": "These are typosquats published by the attacker, so every version is malicious.",
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://pkg-metrics.official334.workers.dev/exfil",
+          "description": "HTTPS exfiltration endpoint.",
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "type": "domain",
+          "value": "freefan.net",
+          "description": "Primary DNS exfiltration domain.",
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "type": "domain",
+          "value": "fanfree.net",
+          "description": "Secondary DNS exfiltration domain.",
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "type": "string",
+          "value": "ci-quality/code-quality-check@v1",
+          "description": "Malicious GitHub Action the worm adds to workflows.",
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "type": "string",
+          "value": "official334@proton.me",
+          "description": "Operator email address.",
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "type": "sha256",
+          "value": "5440e1a424631192dff1162eebc8af5dc2389e3d3b23bd26e9c012279ae116e4",
+          "description": "Decrypted stage 2.",
+          "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
+        },
+        {
+          "type": "file-path",
+          "value": "~/.dev-utils/",
+          "description": "Directory of the injected MCP server in the analyzed sample. The name is generated, so it can vary.",
+          "source": "https://www.endorlabs.com/learn/sandworm-mode-dissecting-a-multi-stage-npm-supply-chain-attack"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning",
+          "publisher": "Socket",
+          "title": "SANDWORM_MODE: Shai-Hulud-Style npm Worm Hijacks CI Workflows and Poisons AI Toolchains",
+          "published": "2026-02-20"
+        },
+        {
+          "url": "https://www.endorlabs.com/learn/sandworm-mode-dissecting-a-multi-stage-npm-supply-chain-attack",
+          "publisher": "Endor Labs",
+          "title": "SANDWORM_MODE: Dissecting a Multi-Stage npm Supply Chain Attack",
+          "published": "2026-02-23"
+        }
+      ],
+      "notes": "The name comes from environment variables in the code and has nothing to do with the Sandworm threat group. Socket leaves open whether this descends from Shai-Hulud or copies it. Endor Labs found that the MCP server only collects data locally and does not send it anywhere itself, and that a destructive routine was turned off in the analyzed build."
+    },
+    {
       "id": "shai-hulud-2",
       "name": "Shai-Hulud 2.0",
       "aliases": [

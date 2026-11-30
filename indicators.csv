@@ -77,6 +77,13 @@ prt-scan,string,__prt_exfil,Makefile target that runs the payload.,https://www.w
 prt-scan,workflow-file,.github/workflows/.prt_tmp_,"Prefix of the temporary workflow, followed by a nonce.",https://www.wiz.io/blog/six-accounts-one-actor-inside-the-prt-scan-supply-chain-campaign
 stegabin,file-path,vendor/scrypt-js/version.js,Malicious loader shared by all 26 packages.,https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography
 stegabin,ip,103.106.67.63,Remote access trojan server on port 1244. The address block may have changed hands since the report.,https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography
+sandworm-mode,url,https://pkg-metrics.official334.workers.dev/exfil,HTTPS exfiltration endpoint.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
+sandworm-mode,domain,freefan.net,Primary DNS exfiltration domain.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
+sandworm-mode,domain,fanfree.net,Secondary DNS exfiltration domain.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
+sandworm-mode,string,ci-quality/code-quality-check@v1,Malicious GitHub Action the worm adds to workflows.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
+sandworm-mode,string,official334@proton.me,Operator email address.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
+sandworm-mode,sha256,5440e1a424631192dff1162eebc8af5dc2389e3d3b23bd26e9c012279ae116e4,Decrypted stage 2.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
+sandworm-mode,file-path,~/.dev-utils/,"Directory of the injected MCP server in the analyzed sample. The name is generated, so it can vary.",https://www.endorlabs.com/learn/sandworm-mode-dissecting-a-multi-stage-npm-supply-chain-attack
 shai-hulud-2,string,Sha1-Hulud: The Second Coming,Description of the public repositories that hold stolen data.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,runner-name,SHA1HULUD,Name of the self-hosted runner registered on infected machines.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,file-name,setup_bun.js,Preinstall dropper that installs Bun.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
