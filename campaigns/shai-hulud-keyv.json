@@ -1,0 +1,72 @@
+{
+  "id": "shai-hulud-keyv",
+  "name": "Shai-Hulud keyv and cacheable wave",
+  "aliases": ["ChainDrop"],
+  "first_seen": "2026-08-04",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["npm", "github-actions", "ai-agents"],
+  "summary": "A compromised maintainer account published versions of keyv, cacheable and related packages with a preinstall hook, node setup.mjs, that downloads a standalone Bun runtime and uses it to run a large bundled stealer, Math_Symbol.js. The worm republished itself into other packages as math_init.js. The source repositories also gained autostart hooks for Claude Code (a SessionStart hook in .claude/settings.json) and VS Code (a folderOpen task in .vscode/tasks.json).",
+  "scale": [
+    {
+      "text": "400+ packages across 1700+ versions.",
+      "source": "https://research.jfrog.com/post/shai-hulud-is-back-august/"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "npm", "name": "keyv", "versions": ["6.0.0"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "cacheable", "versions": ["2.5.1"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "@cacheable/net", "versions": ["2.1.1"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "@cacheable/node-cache", "versions": ["3.1.2"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "@cacheable/memory", "versions": ["2.2.1"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "@cacheable/utils", "versions": ["2.5.1"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "flat-cache", "versions": ["6.1.24"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "cacheable-request", "versions": ["13.0.20"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "file-entry-cache", "versions": ["11.1.6"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "cache-manager", "versions": ["7.2.10"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" },
+    { "kind": "npm", "name": "@thiennq/docs-viewer", "versions": ["1.6.2"], "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain" }
+  ],
+  "affected_note": "Partial list of the first packages. JFrog and Socket list hundreds more as the worm spread.",
+  "indicators": [
+    {
+      "type": "file-name",
+      "value": "Math_Symbol.js",
+      "description": "Bundled stealer run by the preinstall hook. The name is also used by a SpiderMonkey test, so match it together with setup.mjs.",
+      "source": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain"
+    },
+    {
+      "type": "file-name",
+      "value": "math_init.js",
+      "description": "Name of the copy the worm adds to packages it republishes.",
+      "source": "https://research.jfrog.com/post/shai-hulud-is-back-august/"
+    },
+    {
+      "type": "string",
+      "value": "Shai-Hulud: Here We Go Again",
+      "description": "Repository description used by this wave. Earlier 2026 Shai-Hulud waves used it too, so it does not identify this wave on its own.",
+      "source": "https://research.jfrog.com/post/shai-hulud-is-back-august/"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain",
+      "publisher": "Socket",
+      "title": "Popular npm Packages in the keyv and Cacheable Namespaces Compromised in Active Supply Chain Attack",
+      "published": "2026-08-04"
+    },
+    {
+      "url": "https://research.jfrog.com/post/shai-hulud-is-back-august/",
+      "publisher": "JFrog Security Research",
+      "title": "Major Shai Hulud campaign strikes npm again, affecting keyv and 400+ packages",
+      "published": "2026-08-04"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/",
+      "publisher": "Microsoft Security",
+      "title": "ChainDrop supply chain compromise: Anatomy of a self-propagating worm",
+      "published": "2026-08-04"
+    }
+  ],
+  "notes": "Microsoft calls this ChainDrop and describes it as a Shai-Hulud variant; JFrog ties it to Shai-Hulud through the repository description. Socket did not recover the self-identifying markers and does not name a campaign. JFrog lists @keyv/* 6.0.0 packages as compromised, while Socket found no preinstall hook in those tarballs and treats them as suspect only."
+}

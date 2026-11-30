@@ -27,6 +27,9 @@ arrayref-proc-macro1,ip,23.254.165.112,Serves the second stage on port 9089 and 
 arrayref-proc-macro1,url,https://23.254.165.112:9089/rust-crate_0.1.0,Linux x86_64 second stage. Other platforms use rust-crate_0.2.0 to rust-crate_0.4.0.,https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/
 arrayref-proc-macro1,file-path,/tmp/rust-setup,Second stage written on Linux and macOS.,https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/
 arrayref-proc-macro1,file-name,rust-setup-launch.vbs,Windows launcher written to %TEMP% to start rust-setup.ps1 outside Cargo.,https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/
+shai-hulud-keyv,file-name,Math_Symbol.js,"Bundled stealer run by the preinstall hook. The name is also used by a SpiderMonkey test, so match it together with setup.mjs.",https://socket.dev/blog/popular-npm-packages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain
+shai-hulud-keyv,file-name,math_init.js,Name of the copy the worm adds to packages it republishes.,https://research.jfrog.com/post/shai-hulud-is-back-august/
+shai-hulud-keyv,string,Shai-Hulud: Here We Go Again,"Repository description used by this wave. Earlier 2026 Shai-Hulud waves used it too, so it does not identify this wave on its own.",https://research.jfrog.com/post/shai-hulud-is-back-august/
 nuget-fake-job-assessments,domain,cloudservicebase.ddns.net,Attacker hostname.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
 nuget-fake-job-assessments,ip,172.86.119.233,"Server that cloudservicebase.ddns.net resolved to on August 29, 2026.",https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
 nuget-fake-job-assessments,url,https://api.github.com/repos/Carol-White-Super/cloud/contents/db/avast.exe?ref=Main,Second stage downloaded by WinUI.Button through the GitHub API.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
