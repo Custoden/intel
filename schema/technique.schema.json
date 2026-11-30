@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Custoden/intel/schema/technique.schema.json",
+  "title": "Technique",
+  "description": "A recurring attack technique, with campaigns that used it and how to defend against it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "description", "defenses", "references"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "defenses": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "title"],
+        "properties": { "url": { "type": "string", "format": "uri" }, "title": { "type": "string" } }
+      }
+    },
+    "mappings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attack": { "type": "array", "items": { "type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$" }, "description": "MITRE ATT&CK technique IDs." },
+        "owasp_cicd": { "type": "array", "items": { "type": "string", "pattern": "^CICD-SEC-\\d{1,2}$" }, "description": "OWASP Top 10 CI/CD Security Risks." }
+      }
+    }
+  }
+}

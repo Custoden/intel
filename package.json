@@ -1,0 +1,11 @@
+{
+  "name": "@custoden/intel",
+  "private": true,
+  "description": "Software supply chain and CI/CD attack campaigns with indicators from published research",
+  "license": "CC-BY-4.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/validate.js"
+  }
+}

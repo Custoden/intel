@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Custoden/intel/schema/campaign.schema.json",
+  "title": "Campaign",
+  "description": "A software supply chain or CI/CD attack campaign, with indicators taken from published research.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "first_seen", "first_seen_basis", "updated", "targets", "summary", "techniques", "indicators", "sources"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Matches the file name." },
+    "name": { "type": "string" },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "first_seen": { "type": "string", "format": "date" },
+    "first_seen_basis": { "enum": ["first-malicious-activity", "first-public-report"] },
+    "updated": { "type": "string", "format": "date", "description": "When this file last changed in substance." },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["npm", "pypi", "rubygems", "crates", "go", "nuget", "maven", "packagist", "docker", "huggingface", "github-actions", "vscode-extensions", "open-vsx", "browser-extensions", "mcp", "ai-agents"] }
+    },
+    "summary": { "type": "string", "description": "What happened, in plain language." },
+    "scale": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "source"],
+        "properties": { "text": { "type": "string" }, "source": { "type": "string", "format": "uri" } }
+      }
+    },
+    "techniques": { "type": "array", "items": { "type": "string" }, "description": "Ids of files in techniques/." },
+    "affected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "name", "versions", "source"],
+        "properties": {
+          "kind": { "enum": ["npm", "pypi", "rubygems", "crates", "go", "nuget", "maven", "packagist", "docker", "huggingface", "github-action", "vscode-extension", "open-vsx-extension", "browser-extension", "mcp-server"] },
+          "name": { "type": "string" },
+          "versions": { "type": "array", "items": { "type": "string" }, "description": "Malicious versions, tags or commits. Empty when every version is malicious." },
+          "source": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "affected_note": { "type": "string", "description": "Where to find the full list when `affected` is partial." },
+    "indicators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "value", "description", "source"],
+        "properties": {
+          "type": { "enum": ["file-name", "file-path", "sha256", "sha1", "domain", "ip", "url", "string", "workflow-file", "branch", "repository-name", "commit", "runner-name", "wallet"] },
+          "value": { "type": "string", "description": "Exact value, not defanged." },
+          "description": { "type": "string" },
+          "source": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "publisher", "title"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "publisher": { "type": "string" },
+          "title": { "type": "string" },
+          "published": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "notes": { "type": "string", "description": "Caveats, such as conflicting reports or values that are shared with legitimate services." }
+  }
+}
