@@ -126,6 +126,15 @@ teampcp,url,http://83.142.209.203:8080/ringtone.wav,"Second stage of the telnyx 
 teampcp,file-name,litellm_init.pth,Startup hook in litellm 1.82.8 that runs on every Python start.,https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
 teampcp,file-path,~/.config/sysmon/sysmon.py,Persistence script of the LiteLLM payload.,https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
 teampcp,domain,scan.aquasecurtiy.org,Typosquatted exfiltration domain used by the compromised Trivy.,https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/
+teampcp,ip,45.148.10.212,Exfiltration server of the compromised Trivy releases.,https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23
+teampcp,repository-name,tpcp-docs,Repository created in the victim's GitHub account as a fallback exfiltration channel by the Trivy payload.,https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23
+teampcp,sha256,385d498d18a3a7c67878ca7322716f9da25683eb1a4bf9e9592da0d5f2ab09f6,Malicious trivy_0.69.4_Linux-64bit.tar.gz.,https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23
+teampcp,ip,83.142.209.11,"Address of checkmarx.zone, the exfiltration domain of the KICS wave.",https://www.wiz.io/blog/teampcp-attack-kics-github-action
+teampcp,repository-name,docs-tpcp,Fallback exfiltration repository of the KICS wave.,https://www.wiz.io/blog/teampcp-attack-kics-github-action
+teampcp,commit,8e20c7a67bb95632e2040327a355fb97e6014d29,Malicious commit behind kics-github-action v1.1.,https://www.wiz.io/blog/teampcp-attack-kics-github-action
+teampcp,string,cx-plugins-releases,Checkmarx service account that published the malicious KICS tags.,https://www.wiz.io/blog/teampcp-attack-kics-github-action
+teampcp,sha256,65bd72fcddaf938cefdf55b3323ad29f649a65d4ddd6aea09afa974dfc7f105d,Malicious ast-results-2.53.0.vsix from Open VSX.,https://www.wiz.io/blog/teampcp-attack-kics-github-action
+teampcp,sha256,744c9d61b66bcd2bb5474d9afeee6c00bb7e0cd32535781da188b80eb59383e0,Malicious cx-dev-assist-1.7.0.vsix from Open VSX.,https://www.wiz.io/blog/teampcp-attack-kics-github-action
 teampcp,domain,tdtqy-oyaaa-aaaae-af2dq-cai.raw.icp0.io,"Backup exfiltration endpoint on the Internet Computer, used when the primary domain failed.",https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/
 teampcp,sha256,27f446230c60bbf0b70e008db798bd4f33b7826f9f76f756606f5417100beef3,Digest of the malicious aquasec/trivy image tagged 0.69.4.,https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/
 teampcp,sha256,5aaa1d7cfa9ca4649d6ffad165435c519dc836fa6e21b729a2174ad10b057d2b,Digest of the malicious aquasec/trivy image tagged 0.69.5.,https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/

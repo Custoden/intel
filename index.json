@@ -2375,7 +2375,8 @@
       "targets": [
         "pypi",
         "docker",
-        "github-actions"
+        "github-actions",
+        "open-vsx"
       ],
       "summary": "Attackers used stolen CI/CD credentials to put a credential stealer into Aqua Security's Trivy releases, Docker Hub images and GitHub Action tags, then reused stolen access against Checkmarx KICS. LiteLLM's CI ran the compromised Trivy, which leaked its PyPI publish token, and the attackers published malicious litellm 1.82.7 and 1.82.8, followed by telnyx 4.87.1 and 4.87.2. litellm 1.82.8 added a .pth file that runs on every Python start. The payload collected environment variables, SSH keys and cloud, Kubernetes and CI secrets, encrypted and exfiltrated them, installed a systemd service for persistence and polled for more payloads. The telnyx releases fetched a second stage hidden in a WAV file.",
       "scale": [
@@ -2436,7 +2437,7 @@
           "source": "https://socket.dev/blog/checkmarx-supply-chain-compromise"
         }
       ],
-      "affected_note": "The trivy-action, setup-trivy and kics-github-action tags were moved to malicious commits during the incident. Docker's post lists the exact image windows, and Socket lists every affected checkmarx/kics tag.",
+      "affected_note": "The trivy-action, setup-trivy and kics-github-action tags were moved to malicious commits during the incident. Docker's post lists the exact image windows, and Socket lists every affected checkmarx/kics tag. Wiz reports that the Checkmarx Open VSX extensions ast-results 2.53.0 and cx-dev-assist 1.7.0 were also compromised; the VS Code Marketplace versions appeared unaffected.",
       "indicators": [
         {
           "type": "domain",
@@ -2473,6 +2474,60 @@
           "value": "scan.aquasecurtiy.org",
           "description": "Typosquatted exfiltration domain used by the compromised Trivy.",
           "source": "https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/"
+        },
+        {
+          "type": "ip",
+          "value": "45.148.10.212",
+          "description": "Exfiltration server of the compromised Trivy releases.",
+          "source": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"
+        },
+        {
+          "type": "repository-name",
+          "value": "tpcp-docs",
+          "description": "Repository created in the victim's GitHub account as a fallback exfiltration channel by the Trivy payload.",
+          "source": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"
+        },
+        {
+          "type": "sha256",
+          "value": "385d498d18a3a7c67878ca7322716f9da25683eb1a4bf9e9592da0d5f2ab09f6",
+          "description": "Malicious trivy_0.69.4_Linux-64bit.tar.gz.",
+          "source": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"
+        },
+        {
+          "type": "ip",
+          "value": "83.142.209.11",
+          "description": "Address of checkmarx.zone, the exfiltration domain of the KICS wave.",
+          "source": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
+        },
+        {
+          "type": "repository-name",
+          "value": "docs-tpcp",
+          "description": "Fallback exfiltration repository of the KICS wave.",
+          "source": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
+        },
+        {
+          "type": "commit",
+          "value": "8e20c7a67bb95632e2040327a355fb97e6014d29",
+          "description": "Malicious commit behind kics-github-action v1.1.",
+          "source": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
+        },
+        {
+          "type": "string",
+          "value": "cx-plugins-releases",
+          "description": "Checkmarx service account that published the malicious KICS tags.",
+          "source": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
+        },
+        {
+          "type": "sha256",
+          "value": "65bd72fcddaf938cefdf55b3323ad29f649a65d4ddd6aea09afa974dfc7f105d",
+          "description": "Malicious ast-results-2.53.0.vsix from Open VSX.",
+          "source": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
+        },
+        {
+          "type": "sha256",
+          "value": "744c9d61b66bcd2bb5474d9afeee6c00bb7e0cd32535781da188b80eb59383e0",
+          "description": "Malicious cx-dev-assist-1.7.0.vsix from Open VSX.",
+          "source": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"
         },
         {
           "type": "domain",
@@ -2543,9 +2598,20 @@
           "publisher": "Socket",
           "title": "Malicious Checkmarx Artifacts Found in Official KICS Docker Repository and Code Extensions",
           "published": "2026-04-22"
+        },
+        {
+          "url": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23",
+          "publisher": "Aqua Security",
+          "title": "Trivy ecosystem supply chain temporarily compromised"
+        },
+        {
+          "url": "https://www.wiz.io/blog/teampcp-attack-kics-github-action",
+          "publisher": "Wiz",
+          "title": "KICS GitHub Action Compromised: TeamPCP Supply Chain Attack",
+          "published": "2026-03-23"
         }
       ],
-      "notes": "Sources disagree on when the KICS GitHub Action was compromised: Unit 42 says March 21, 2026 and Datadog says March 23. The April 22 checkmarx/kics Docker Hub overwrite was a later event, and Socket says TeamPCP appears to have claimed it without treating that as proof. The campaign also reached npm and Open VSX, which are not covered in this file. This is a different incident from the October 2026 LiteLLM 1.107.0 compromise."
+      "notes": "Sources disagree on when the KICS GitHub Action was compromised: Unit 42 says March 21, 2026 and Datadog says March 23. The April 22 checkmarx/kics Docker Hub overwrite was a later event, and Socket says TeamPCP appears to have claimed it without treating that as proof. The campaign also reached npm, which is not covered in this file. This is a different incident from the October 2026 LiteLLM 1.107.0 compromise."
     },
     {
       "id": "prt-scan",
