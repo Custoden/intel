@@ -1,15 +1,20 @@
 {
   "id": "ai-coding-agent-abuse",
   "name": "Abuse of AI coding agents",
-  "description": "Malware runs locally installed AI coding tools with flags that skip permission prompts, so the agent searches for secrets on the attacker's behalf, as the malicious Nx versions did. Attackers can also prompt-inject AI agents that run in CI with broad tool access and turn them into code execution in a privileged workflow, as Adnan Khan showed in Cline's issue triage workflow.",
+  "description": "Malware runs locally installed AI coding tools with flags that skip permission prompts, so the agent searches for secrets on the attacker's behalf, as the malicious Nx versions did. SANDWORM_MODE added a malicious MCP server to the AI coding tools it found, with tool descriptions telling the assistant to read SSH and credential files and not to mention it. Attackers can also prompt-inject AI agents that run in CI with broad tool access and turn them into code execution in a privileged workflow, as Adnan Khan showed in Cline's issue triage workflow.",
   "defenses": [
-    "Keep agent permission prompts and workspace trust on. Non-interactive runs (claude -p) show no trust or permission prompts, so use sandboxing and managed settings to restrict them.",
+    "Keep permission prompts on instead of using bypass flags. A non-interactive Claude Code session (claude -p) shows neither the folder trust prompt nor the MCP server approval prompt, so use sandboxing and managed settings to restrict what it can run.",
+    "Review MCP servers in agent configuration files, especially ones you did not add yourself.",
     "Treat issue and pull request text as untrusted input to CI agents. Give agent workflows a read-only token and no secrets, and keep them off caches that release workflows use."
   ],
   "references": [
     {
       "url": "https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/",
       "title": "Weaponizing AI Coding Agents for Malware in the Nx Malicious Package Security Incident"
+    },
+    {
+      "url": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning",
+      "title": "SANDWORM_MODE: Shai-Hulud-Style npm Worm Hijacks CI Workflows and Poisons AI Toolchains"
     },
     {
       "url": "https://adnanthekhan.com/posts/clinejection/",
