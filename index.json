@@ -2797,7 +2797,8 @@
         }
       ],
       "techniques": [
-        "malicious-ide-extensions"
+        "malicious-ide-extensions",
+        "invisible-unicode-obfuscation"
       ],
       "affected": [
         {
@@ -4489,6 +4490,34 @@
       "mappings": {
         "attack": [
           "T1195.001"
+        ],
+        "owasp_cicd": []
+      }
+    },
+    {
+      "id": "invisible-unicode-obfuscation",
+      "name": "Code hidden in invisible Unicode characters",
+      "description": "Malicious code is encoded as runs of invisible Unicode characters, such as variation selectors, that show as blank space in editors and code review, then decoded and run at runtime. GlassWorm used this in extensions, npm packages and GitHub repositories.",
+      "defenses": [
+        "Scan extension and package code for invisible or non-rendering characters, especially next to eval or Function calls, before trusting it."
+      ],
+      "references": [
+        {
+          "url": "https://www.endorlabs.com/reports/invisible-threats-glassworm-unicode-vscode",
+          "title": "Invisible Threats and the Blind Spots of Security"
+        },
+        {
+          "url": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode",
+          "title": "Glassworm Returns: Invisible Unicode Malware Found in 150+ GitHub Repositories"
+        },
+        {
+          "url": "https://attack.mitre.org/techniques/T1027/018/",
+          "title": "MITRE ATT&CK: Obfuscated Files or Information: Invisible Unicode"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1027.018"
         ],
         "owasp_cicd": []
       }
