@@ -1,0 +1,40 @@
+{
+  "id": "self-propagating-worm",
+  "name": "Self-propagating package worms",
+  "description": "Malware collects registry, source control or marketplace tokens from each victim and uses them to publish infected versions of every other package or extension that victim can publish, so the compromise spreads without further attacker action. Shai-Hulud, CanisterWorm and Mini Shai-Hulud spread this way on npm, and GlassWorm on Open VSX.",
+  "defenses": [
+    "Remove long-lived publish tokens from developer machines and CI, and use trusted publishing so a stolen local token cannot republish packages.",
+    "Rotate credentials, use phishing-resistant multi-factor authentication and block known exfiltration endpoints, as CISA advised for Shai-Hulud."
+  ],
+  "references": [
+    {
+      "url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+      "title": "Widespread Supply Chain Compromise Impacting npm Ecosystem"
+    },
+    {
+      "url": "https://www.aikido.dev/blog/teampcp-deploys-worm-npm-trivy-compromise",
+      "title": "TeamPCP deploys CanisterWorm on NPM following Trivy compromise"
+    },
+    {
+      "url": "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem",
+      "title": "TeamPCP's Mini Shai-Hulud Is Back: A Self-Spreading Supply Chain Attack Compromises TanStack npm Packages"
+    },
+    {
+      "url": "https://www.paloaltonetworks.com/blog/security-operations/glassworm-first-self-propagating-worm-using-invisible-code-hits-openvsx-marketplace/",
+      "title": "GlassWorm: First Self-Propagating Worm Using Invisible Code Hits OpenVSX Marketplace"
+    },
+    {
+      "url": "https://docs.npmjs.com/trusted-publishers",
+      "title": "npm Docs: Trusted publishing for npm packages"
+    }
+  ],
+  "mappings": {
+    "attack": [
+      "T1528",
+      "T1195.002"
+    ],
+    "owasp_cicd": [
+      "CICD-SEC-6"
+    ]
+  }
+}

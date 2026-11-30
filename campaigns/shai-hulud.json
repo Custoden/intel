@@ -17,7 +17,7 @@
       "source": "https://blog.gitguardian.com/shai-hulud-a-persistent-secret-leaking-campaign/"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts", "publish-token-theft"],
+  "techniques": ["npm-install-lifecycle-scripts", "publish-token-theft", "self-propagating-worm"],
   "affected": [
     { "kind": "npm", "name": "@ctrl/tinycolor", "versions": ["4.1.1", "4.1.2"], "source": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack" },
     { "kind": "npm", "name": "airpilot", "versions": ["0.8.8"], "source": "https://www.endorlabs.com/learn/npm-malware-outbreak-tinycolor-and-crowdstrike-packages-compromised" }
