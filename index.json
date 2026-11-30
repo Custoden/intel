@@ -1610,6 +1610,96 @@
       "notes": "Version counts grew during the incident: Aikido's early count was 233 versions across three packages. Snyk says the attacker used a leaked GitHub personal access token, presumed to come from a recent GitHub data breach."
     },
     {
+      "id": "actions-cool-tag-hijack",
+      "name": "actions-cool/issues-helper and maintain-one-comment tag hijack",
+      "aliases": [],
+      "first_seen": "2026-05-18",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "github-actions"
+      ],
+      "summary": "Every tag of the GitHub Actions actions-cool/issues-helper and actions-cool/maintain-one-comment was moved to imposter commits. The payload downloads the Bun runtime, reads secrets from the memory of the Runner.Worker process and sends them to t.m-kosche.com. GitHub disabled the repositories.",
+      "scale": [
+        {
+          "text": "All 53 tags of issues-helper and all 15 tags of maintain-one-comment.",
+          "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "github-action",
+          "name": "actions-cool/issues-helper",
+          "versions": [
+            "1c9e803c80cc7fed000022d4c94f4b5bc2e90062",
+            "147337a919d92f4bf42f02843682d694650f1e22"
+          ],
+          "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
+        },
+        {
+          "kind": "github-action",
+          "name": "actions-cool/maintain-one-comment",
+          "versions": [
+            "c43d668894bebbeea688878ab6774fa405f22251"
+          ],
+          "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
+        }
+      ],
+      "affected_note": "Every tag was moved, each to its own imposter commit. StepSecurity lists the commit for every tag.",
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "t.m-kosche.com",
+          "description": "Exfiltration domain.",
+          "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
+        },
+        {
+          "type": "commit",
+          "value": "1c9e803c80cc7fed000022d4c94f4b5bc2e90062",
+          "description": "Imposter commit behind issues-helper v3.8.0.",
+          "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
+        },
+        {
+          "type": "commit",
+          "value": "147337a919d92f4bf42f02843682d694650f1e22",
+          "description": "Imposter commit behind issues-helper v3.",
+          "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
+        },
+        {
+          "type": "commit",
+          "value": "c43d668894bebbeea688878ab6774fa405f22251",
+          "description": "Imposter commit behind maintain-one-comment v3.",
+          "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
+        },
+        {
+          "type": "commit",
+          "value": "a0c53dd42fc842d2f9276c5a1d4f9a26abe8713d",
+          "description": "Imposter commit behind issues-helper v2.2.1.",
+          "source": "https://www.inceptionsecurity.com/post/hunt-mini-shai-hulud-actions-mutable-tags"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials",
+          "publisher": "StepSecurity",
+          "title": "actions-cool/issues-helper GitHub Action Compromised: All Tags Point to Imposter Commit That Exfiltrates CI/CD Credentials"
+        },
+        {
+          "url": "https://thehackernews.com/2026/05/github-actions-supply-chain-attack.html",
+          "publisher": "The Hacker News",
+          "title": "Popular GitHub Action Tags Redirected to Imposter Commit to Steal CI/CD Credentials"
+        },
+        {
+          "url": "https://www.inceptionsecurity.com/post/hunt-mini-shai-hulud-actions-mutable-tags",
+          "publisher": "Inception Security",
+          "title": "Hunt Mini Shai-Hulud Actions: mutable tags that woke back up",
+          "published": "2026-09-26"
+        }
+      ],
+      "notes": "Socket, quoted by The Hacker News, links this to the Mini Shai-Hulud npm activity through the shared exfiltration domain, while saying Socket is still being careful about the exact initial access path. Inception Security, citing Socket, reports that the repositories became reachable again in September 2026 with the malicious tags still in place before being disabled again."
+    },
+    {
       "id": "mini-shai-hulud-tanstack",
       "name": "Mini Shai-Hulud TanStack wave",
       "aliases": [
