@@ -54,6 +54,18 @@ laravel-lang,domain,flipboxstudio.info,"Server for the payload and stolen data, 
 laravel-lang,url,https://flipboxstudio.info/payload,Stage 1 download.,https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
 laravel-lang,url,https://flipboxstudio.info/exfil,Exfiltration endpoint.,https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
 laravel-lang,file-path,/tmp/.laravel_locale/,"Hidden directory for a PHP loader named with 12 hex characters, deleted within seconds.",https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
+axios-npm,domain,sfrclak.com,WAVESHAPER.V2 server.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,url,http://sfrclak.com:8000/6202033,"Payload URL, the same on every platform.",https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,ip,142.11.206.73,WAVESHAPER.V2 server address.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,ip,23.254.167.216,Suspected UNC1069 infrastructure.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,sha256,e10b1fa84f1d6481625f741b69892780140d4e0e7769e7491e5f4d894c2e0e09,setup.js dropper in plain-crypto-js.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,sha256,58401c195fe0a6204b42f5f90995ece5fab74ce7c69c67a24c61a057325af668,plain-crypto-js-4.2.1.tgz.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,sha256,92ff08773995ebc8d55ec4b8e1a225d0d1e51efa4ef88b8849d0071230c9645a,macOS WAVESHAPER.V2 binary.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,sha256,fcb81618bb15edfdedfb638b4c08a2af9cac9ecfa551af135a8402bf980375cf,Linux Python backdoor.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,file-path,/Library/Caches/com.apple.act.mond,Where the macOS payload is written.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,file-path,/tmp/ld.py,Where the Linux payload is written.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,string,packages.npm.org/product,"Prefix of the POST body sent to the server, made to look like npm traffic: product0 for macOS, product1 for Windows, product2 for Linux.",https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
+axios-npm,string,ifstap@proton.me,Attacker email address set on the hijacked npm account.,https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package
 teampcp,domain,models.litellm.cloud,Exfiltration endpoint of litellm 1.82.7 and 1.82.8. Data is sent with the header X-Filename: tpcp.tar.gz.,https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
 teampcp,url,https://checkmarx.zone/raw,"Polled for follow-on payloads, which are saved to /tmp/pglog and run.",https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/
 teampcp,url,http://83.142.209.203:8080/ringtone.wav,"Second stage of the telnyx releases, hidden in a WAV file.",https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/

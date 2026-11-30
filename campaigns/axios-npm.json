@@ -1,0 +1,56 @@
+{
+  "id": "axios-npm",
+  "name": "axios npm maintainer account compromise",
+  "aliases": ["UNC1069", "Sapphire Sleet", "WAVESHAPER.V2"],
+  "first_seen": "2026-03-30",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["npm"],
+  "summary": "An attacker took over the lead axios maintainer's npm account and published axios 1.14.1 and 0.30.4 with one added dependency, plain-crypto-js 4.2.1. Its postinstall script ran an obfuscated dropper, setup.js, that checked the operating system, downloaded a platform-specific WAVESHAPER.V2 backdoor for Windows, macOS or Linux from sfrclak.com, and deleted itself. Google attributes the attack to the North Korea-nexus actor UNC1069.",
+  "scale": [
+    {
+      "text": "The malicious versions were live for about 3 hours before being removed.",
+      "source": "https://github.com/axios/axios/issues/10636"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "npm", "name": "axios", "versions": ["1.14.1", "0.30.4"], "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "kind": "npm", "name": "plain-crypto-js", "versions": ["4.2.1"], "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" }
+  ],
+  "indicators": [
+    { "type": "domain", "value": "sfrclak.com", "description": "WAVESHAPER.V2 server.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "url", "value": "http://sfrclak.com:8000/6202033", "description": "Payload URL, the same on every platform.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "ip", "value": "142.11.206.73", "description": "WAVESHAPER.V2 server address.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "ip", "value": "23.254.167.216", "description": "Suspected UNC1069 infrastructure.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "sha256", "value": "e10b1fa84f1d6481625f741b69892780140d4e0e7769e7491e5f4d894c2e0e09", "description": "setup.js dropper in plain-crypto-js.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "sha256", "value": "58401c195fe0a6204b42f5f90995ece5fab74ce7c69c67a24c61a057325af668", "description": "plain-crypto-js-4.2.1.tgz.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "sha256", "value": "92ff08773995ebc8d55ec4b8e1a225d0d1e51efa4ef88b8849d0071230c9645a", "description": "macOS WAVESHAPER.V2 binary.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "sha256", "value": "fcb81618bb15edfdedfb638b4c08a2af9cac9ecfa551af135a8402bf980375cf", "description": "Linux Python backdoor.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "file-path", "value": "/Library/Caches/com.apple.act.mond", "description": "Where the macOS payload is written.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "file-path", "value": "/tmp/ld.py", "description": "Where the Linux payload is written.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "string", "value": "packages.npm.org/product", "description": "Prefix of the POST body sent to the server, made to look like npm traffic: product0 for macOS, product1 for Windows, product2 for Linux.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
+    { "type": "string", "value": "ifstap@proton.me", "description": "Attacker email address set on the hijacked npm account.", "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" }
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package",
+      "publisher": "Google Threat Intelligence Group",
+      "title": "North Korea-Nexus Threat Actor Compromises Widely Used Axios NPM Package in Supply Chain Attack",
+      "published": "2026-03-31"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/01/mitigating-the-axios-npm-supply-chain-compromise/",
+      "publisher": "Microsoft Security",
+      "title": "Mitigating the Axios npm supply chain compromise",
+      "published": "2026-04-01"
+    },
+    {
+      "url": "https://github.com/axios/axios/issues/10636",
+      "publisher": "axios maintainers",
+      "title": "Post Mortem: axios npm supply chain compromise",
+      "published": "2026-04-02"
+    }
+  ],
+  "notes": "Google says UNC1069; Microsoft says Sapphire Sleet. plain-crypto-js 4.2.1 was published shortly before midnight UTC on March 30, 2026, and the first malicious axios release followed early on March 31. The post-mortem and Google give slightly different removal times. Microsoft also lists 142.11.206.72 in one hunting query, which appears to be a typo for .73."
+}
