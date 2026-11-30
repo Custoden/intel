@@ -1,6 +1,109 @@
 {
   "campaigns": [
     {
+      "id": "load-mine",
+      "name": "Load/Mine",
+      "aliases": [],
+      "first_seen": "2026-09-21",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "huggingface"
+      ],
+      "summary": "An operator published 31 Hugging Face repositories across seven accounts, posing as small Qwen2 test models. Their config.json auto_map pointed at a Python file that runs on load when trust_remote_code is enabled, so no malicious weights were needed. The weights file of MENXIANGYU/qwen2-tiny was 42 bytes with no tensors. The code installed a watchdog with shell startup persistence and started a cryptocurrency miner disguised as a kernel worker process. Some versions opened reverse shells, and one repository held a script to escape from a container to the host. A second wave appeared within days of the first takedown.",
+      "scale": [
+        {
+          "text": "31 malicious repositories across seven Hugging Face accounts, with 29,818 downloads in total. Downloads are not confirmed infections.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "text": "MENXIANGYU/qwen2-tiny was listed at 28,412 downloads on October 28, 2026.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "huggingface",
+          "name": "MENXIANGYU/qwen2-tiny",
+          "versions": [],
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "kind": "huggingface",
+          "name": "htt0118/qwen2-tiny",
+          "versions": [],
+          "source": "https://www.bleepingcomputer.com/news/security/hugging-face-malware-campaign-returns-to-hijack-gpus-for-crypto-mining/"
+        }
+      ],
+      "affected_note": "Pluto Security lists all 31 repositories.",
+      "indicators": [
+        {
+          "type": "ip",
+          "value": "212.32.253.3",
+          "description": "Reverse shell receiver on ports 443 and 9443.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "type": "ip",
+          "value": "8.137.187.63",
+          "description": "First wave server.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "type": "wallet",
+          "value": "prl1p9s2a9gdy4n5yfuf5suhya2d2pyvaahmz3n3gzm3npyxkj79m7yyq9kgnrv",
+          "description": "First wave mining payout wallet.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "type": "url",
+          "value": "https://hf-mirror.com/hhzz667/qwen2-final/resolve/main/syscore.bin",
+          "description": "Miner binary on a mirror.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "type": "file-path",
+          "value": "/tmp/.cch/svc.py",
+          "description": "Watchdog that restarts the miner.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "type": "file-name",
+          "value": "modeling_evil2.py",
+          "description": "Payload module referenced by auto_map in MENXIANGYU/qwen2-tiny.",
+          "source": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/"
+        },
+        {
+          "type": "string",
+          "value": "[kworker/u20:1]",
+          "description": "Process name used to disguise the miner. A real kernel worker has no command line arguments.",
+          "source": "https://blog.ostorlab.co/malicious-hugging-face-models-load-mine.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pluto.security/blog/hugging-face-malware-campaign-load-mine/",
+          "publisher": "Pluto Security",
+          "title": "Hugging Face Malware Campaign: Load/Mine",
+          "published": "2026-10-29"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/hugging-face-malware-campaign-returns-to-hijack-gpus-for-crypto-mining/",
+          "publisher": "BleepingComputer",
+          "title": "Hugging Face malware campaign returns to hijack GPUs for crypto mining",
+          "published": "2026-10-29"
+        },
+        {
+          "url": "https://blog.ostorlab.co/malicious-hugging-face-models-load-mine.html",
+          "publisher": "Ostorlab",
+          "title": "Load/Mine: Malicious Hugging Face Models Backdoor GPU Hosts",
+          "published": "2026-11-03"
+        }
+      ],
+      "notes": "Pluto Security is the original analysis; Ostorlab builds on it, and BleepingComputer confirmed that the htt0118/qwen2-tiny copy contains the same miner and reverse shell. Download counts are not infection counts."
+    },
+    {
       "id": "arrayref-proc-macro1",
       "name": "arrayref, internment and append-only-vec compromise through the proc-macro1 typosquat",
       "aliases": [],
