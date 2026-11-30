@@ -118,7 +118,9 @@
           "source": "https://www.ox.security/blog/thousands-of-github-accounts-hijacked-with-wfx-loot-ci-secret-stealing-malware-via-github-actions-npm/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "packagist",
@@ -218,7 +220,9 @@
           "source": "https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -961,7 +965,9 @@
           "source": "https://research.jfrog.com/post/shai-hulud-is-back-august/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -2088,7 +2094,9 @@
           "source": "https://github.com/axios/axios/issues/10636"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -2221,7 +2229,9 @@
           "source": "https://socket.dev/blog/canisterworm-npm-publisher-compromise-deploys-backdoor-across-29-packages"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -2843,7 +2853,9 @@
           "source": "https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -3297,7 +3309,9 @@
           "source": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -3446,7 +3460,9 @@
           "source": "https://www.sumologic.com/blog/detect-sha1-hulud"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected_note": "Datadog publishes a validated list of affected packages and versions in its indicators-of-compromise repository, linked from its analysis.",
       "indicators": [
         {
@@ -3673,7 +3689,9 @@
           "source": "https://blog.gitguardian.com/shai-hulud-a-persistent-secret-leaking-campaign/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -4077,7 +4095,9 @@
           "source": "https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "npm-install-lifecycle-scripts"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -4200,5 +4220,47 @@
       ]
     }
   ],
-  "techniques": []
+  "techniques": [
+    {
+      "id": "npm-install-lifecycle-scripts",
+      "name": "Install-time execution through package lifecycle scripts",
+      "description": "A malicious package version declares a preinstall, install or postinstall script, or depends on a package that does, so code runs on the developer machine or CI runner as soon as the package is installed, before anything imports it. Shai-Hulud ran from a postinstall script and Shai-Hulud 2.0 moved to preinstall. The compromised Axios versions added a fake dependency that runs through postinstall, and the malicious Nx versions used a postinstall script to scan for secrets.",
+      "defenses": [
+        "Turn off lifecycle scripts by default (npm ignore-scripts) and allow them only for named packages with npm allow-scripts.",
+        "Set a minimum release age (npm min-release-age, pnpm minimumReleaseAge) so versions published minutes ago are not installed straight away.",
+        "In pnpm, dependency build scripts only run when listed in allowBuilds. Turn on strictDepBuilds to fail installs that would run unreviewed build scripts."
+      ],
+      "references": [
+        {
+          "url": "https://unit42.paloaltonetworks.com/npm-supply-chain-attack/",
+          "title": "\"Shai-Hulud\" Worm Compromises npm Ecosystem in Supply Chain Attack"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/04/01/mitigating-the-axios-npm-supply-chain-compromise/",
+          "title": "Mitigating the Axios npm supply chain compromise"
+        },
+        {
+          "url": "https://nx.dev/blog/s1ngularity-postmortem",
+          "title": "S1ngularity - What Happened, How We Responded, What We Learned"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/v11/using-npm/config",
+          "title": "npm Docs: Config"
+        },
+        {
+          "url": "https://pnpm.io/supply-chain-security",
+          "title": "pnpm: Mitigating supply chain attacks"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1546.016",
+          "T1195.001"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-3"
+        ]
+      }
+    }
+  ]
 }
