@@ -1859,7 +1859,8 @@
         }
       ],
       "techniques": [
-        "actions-tag-hijacking"
+        "actions-tag-hijacking",
+        "runner-memory-scraping"
       ],
       "affected": [
         {
@@ -1958,7 +1959,8 @@
         "self-propagating-worm",
         "pull-request-target-pwn-request",
         "ci-cache-poisoning",
-        "secret-exfiltration-web-services"
+        "secret-exfiltration-web-services",
+        "runner-memory-scraping"
       ],
       "affected": [
         {
@@ -4241,7 +4243,8 @@
       ],
       "techniques": [
         "actions-tag-hijacking",
-        "log-masking-bypass-encoding"
+        "log-masking-bypass-encoding",
+        "runner-memory-scraping"
       ],
       "affected": [
         {
@@ -4642,6 +4645,46 @@
         ],
         "owasp_cicd": [
           "CICD-SEC-3"
+        ]
+      }
+    },
+    {
+      "id": "runner-memory-scraping",
+      "name": "Reading secrets from CI runner memory",
+      "description": "Malicious code on a Linux GitHub Actions runner reads the memory of the Runner.Worker process through /proc to collect every secret the job holds, including secrets the step never referenced. tj-actions/changed-files, reviewdog/action-setup, Mini Shai-Hulud and the actions-cool tag hijack did this.",
+      "defenses": [
+        "Give secrets and OIDC permissions (id-token: write) only to the jobs that need them, keep release jobs separate from jobs that run third-party code, and pin actions to commit SHAs."
+      ],
+      "references": [
+        {
+          "url": "https://www.stepsecurity.io/blog/harden-runner-detection-tj-actions-changed-files-action-is-compromised",
+          "title": "Harden-Runner detection: tj-actions/changed-files action is compromised"
+        },
+        {
+          "url": "https://www.wiz.io/blog/new-github-action-supply-chain-attack-reviewdog-action-setup",
+          "title": "GitHub Action supply chain attack: reviewdog/action-setup"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem",
+          "title": "TeamPCP's Mini Shai-Hulud Is Back: A Self-Spreading Supply Chain Attack Compromises TanStack npm Packages"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials",
+          "title": "actions-cool/issues-helper GitHub Action Compromised: All Tags Point to Imposter Commit That Exfiltrates CI/CD Credentials"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "title": "GitHub Docs: Secure use reference"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1003.007",
+          "T1528"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-6",
+          "CICD-SEC-5"
         ]
       }
     },

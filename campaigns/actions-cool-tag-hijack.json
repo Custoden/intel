@@ -13,7 +13,7 @@
       "source": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials"
     }
   ],
-  "techniques": ["actions-tag-hijacking"],
+  "techniques": ["actions-tag-hijacking", "runner-memory-scraping"],
   "affected": [
     {
       "kind": "github-action",
