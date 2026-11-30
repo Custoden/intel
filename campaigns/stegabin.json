@@ -13,7 +13,7 @@
       "source": "https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts"],
+  "techniques": ["npm-install-lifecycle-scripts", "typosquatting"],
   "affected": [
     { "kind": "npm", "name": "formmiderable", "versions": ["3.5.7"], "source": "https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography" },
     { "kind": "npm", "name": "bubble-core", "versions": ["6.26.2"], "source": "https://socket.dev/blog/stegabin-26-malicious-npm-packages-use-pastebin-steganography" },

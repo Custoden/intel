@@ -842,7 +842,9 @@
           "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "typosquatting"
+      ],
       "affected": [
         {
           "kind": "crates",
@@ -1286,7 +1288,9 @@
           "source": "https://www.aikido.dev/blog/sleepergem-rubygems-supply-chain-attack"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "typosquatting"
+      ],
       "affected": [
         {
           "kind": "rubygems",
@@ -1670,7 +1674,8 @@
         }
       ],
       "techniques": [
-        "python-startup-hooks-pth"
+        "python-startup-hooks-pth",
+        "typosquatting"
       ],
       "affected": [
         {
@@ -2864,7 +2869,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "typosquatting"
       ],
       "affected": [
         {
@@ -3120,7 +3126,9 @@
           "source": "https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "typosquatting"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -3629,7 +3637,9 @@
           "source": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "typosquatting"
+      ],
       "affected": [
         {
           "kind": "mcp-server",
@@ -4302,6 +4312,46 @@
         "attack": [
           "T1546.018",
           "T1195.002"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-3"
+        ]
+      }
+    },
+    {
+      "id": "typosquatting",
+      "name": "Typosquatting and name confusion",
+      "description": "Attackers publish packages whose names closely resemble popular ones (misspellings, added suffixes, or a name borrowed from another ecosystem) so developers install them by mistake. Examples include a Go module impersonating BoltDB, PyPI and npm packages imitating colorama, and npm packages imitating Supabase and Microsoft names.",
+      "defenses": [
+        "Check the exact name and publisher before adding a dependency, and pin dependencies with a lockfile.",
+        "Set a minimum release age so newly registered lookalike packages are not resolved straight away."
+      ],
+      "references": [
+        {
+          "url": "https://socket.dev/blog/malicious-package-exploits-go-module-proxy-caching-for-persistence",
+          "title": "Go Supply Chain Attack: Malicious Package Exploits Go Module Proxy Caching for Persistence"
+        },
+        {
+          "url": "https://checkmarx.com/zero-post/python-pypi-supply-chain-attack-colorama/",
+          "title": "PyPI Supply Chain Attack Uncovered: Colorama and Colorizr Name Confusion"
+        },
+        {
+          "url": "https://safedep.io/blog/malicious-npm-packages-claude-code-hooks",
+          "title": "Malicious npm Packages Backdoor Claude Code Sessions"
+        },
+        {
+          "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse",
+          "title": "CICD-SEC-3: Dependency Chain Abuse"
+        },
+        {
+          "url": "https://pnpm.io/supply-chain-security",
+          "title": "pnpm: Mitigating supply chain attacks"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1195.001",
+          "T1036.005"
         ],
         "owasp_cicd": [
           "CICD-SEC-3"

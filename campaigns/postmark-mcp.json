@@ -13,7 +13,7 @@
       "source": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/"
     }
   ],
-  "techniques": [],
+  "techniques": ["typosquatting"],
   "affected": [
     { "kind": "mcp-server", "name": "postmark-mcp", "versions": ["1.0.16"], "source": "https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/" }
   ],
