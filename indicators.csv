@@ -87,6 +87,8 @@ shai-hulud,url,https://webhook.site/bb8ca5f6-4175-45d2-b042-fc9ebb8170b7,Collect
 shai-hulud,string,Shai-Hulud Migration,Description of private repositories the worm made public.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack
 shai-hulud,file-path,/tmp/processor.sh,Script that creates the shai-hulud branch and uploads the workflow.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack
 shai-hulud,file-path,/tmp/migrate-repos.sh,Script that makes private repositories public.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack
+qix-npm-phishing,domain,npmjs.help,Look-alike domain that sent the phishing email.,https://socket.dev/blog/npm-author-qix-compromised-in-major-supply-chain-attack
+qix-npm-phishing,wallet,0xFc4a4858bafef54D1b1d7697bfb5c52F4c166976,One of many attacker Ethereum addresses in the drainer. Both sources list the full set.,https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised
 ghostaction,domain,bold-dhawan.45-139-104-115.plesk.page,2025 collector. The parent domain is a hosting platform and must not be blocked as a whole.,https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/
 ghostaction,domain,objective-hopper.45-139-104-115.plesk.page,2025 collector.,https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/
 ghostaction,domain,carte-avantage.com,Collector of the September 2025 second wave.,https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/

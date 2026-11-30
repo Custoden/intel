@@ -2043,6 +2043,207 @@
       "notes": "Wiz dates the first malicious versions to September 15, 2025; Endor Labs found airpilot 0.8.8, published on September 14, 2025. Counts differ between sources because they were taken at different times. The worm only pushed the workflow to repositories that met certain criteria, per Endor Labs."
     },
     {
+      "id": "qix-npm-phishing",
+      "name": "Qix maintainer phishing: chalk, debug and other packages",
+      "aliases": [],
+      "first_seen": "2025-09-08",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "npm"
+      ],
+      "summary": "A maintainer received a convincing two-factor reset phishing email from support@npmjs.help, and the attacker used his npm account to publish malicious versions of widely used packages including chalk and debug. The injected code targeted browsers of sites that bundled these packages: it hooked fetch, XMLHttpRequest and wallet APIs and swapped cryptocurrency recipient addresses for attacker-controlled ones.",
+      "scale": [
+        {
+          "text": "All together, these packages have more than 2 billion downloads per week.",
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "npm",
+          "name": "ansi-regex",
+          "versions": [
+            "6.2.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "ansi-styles",
+          "versions": [
+            "6.2.2"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "backslash",
+          "versions": [
+            "0.2.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "chalk",
+          "versions": [
+            "5.6.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "chalk-template",
+          "versions": [
+            "1.1.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "color-convert",
+          "versions": [
+            "3.1.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "color-name",
+          "versions": [
+            "2.0.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "color-string",
+          "versions": [
+            "2.1.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "debug",
+          "versions": [
+            "4.4.2"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "error-ex",
+          "versions": [
+            "1.3.3"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "has-ansi",
+          "versions": [
+            "6.0.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "is-arrayish",
+          "versions": [
+            "0.3.3"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "simple-swizzle",
+          "versions": [
+            "0.2.3"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "slice-ansi",
+          "versions": [
+            "7.1.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "strip-ansi",
+          "versions": [
+            "7.1.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "supports-color",
+          "versions": [
+            "10.2.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "supports-hyperlinks",
+          "versions": [
+            "4.1.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "wrap-ansi",
+          "versions": [
+            "9.0.1"
+          ],
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        },
+        {
+          "kind": "npm",
+          "name": "proto-tinker-wc",
+          "versions": [],
+          "source": "https://socket.dev/blog/npm-author-qix-compromised-in-major-supply-chain-attack"
+        }
+      ],
+      "affected_note": "Socket gives two different versions for proto-tinker-wc (1.8.7 and 0.1.87); see its post.",
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "npmjs.help",
+          "description": "Look-alike domain that sent the phishing email.",
+          "source": "https://socket.dev/blog/npm-author-qix-compromised-in-major-supply-chain-attack"
+        },
+        {
+          "type": "wallet",
+          "value": "0xFc4a4858bafef54D1b1d7697bfb5c52F4c166976",
+          "description": "One of many attacker Ethereum addresses in the drainer. Both sources list the full set.",
+          "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised",
+          "publisher": "Aikido Security",
+          "title": "npm debug and chalk packages compromised",
+          "published": "2025-09-08"
+        },
+        {
+          "url": "https://socket.dev/blog/npm-author-qix-compromised-in-major-supply-chain-attack",
+          "publisher": "Socket",
+          "title": "npm Author Qix Compromised via Phishing Email in Major Supply Chain Attack",
+          "published": "2025-09-08"
+        }
+      ],
+      "notes": "Aikido lists 18 packages and Socket adds proto-tinker-wc. Weekly download totals differ by source. This is a different incident from the Shai-Hulud worm a week later."
+    },
+    {
       "id": "ghostaction",
       "name": "GhostAction",
       "aliases": [],
