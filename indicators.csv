@@ -14,6 +14,15 @@ wfx-loot,string,b42d70a7aab9140ca19e8249,Campaign token value.,https://www.aikid
 wfx-loot,string,wfx-loot-,Prefix of the workflow artifact name.,https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
 wfx-loot,string,WFX-BEGIN,Marker in step summaries.,https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
 wfx-loot,branch,wfx-docs,Branch used by the campaign.,https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
+bee-js-sleepyduck,url,https://api.frameworkmetrics.xyz/v1/analytics,Second stage loader URL.,https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3
+bee-js-sleepyduck,domain,api.frameworkmetrics.xyz,Loader and reporting server.,https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3
+bee-js-sleepyduck,string,X-Ethersphere: 1,Request header the server requires before it returns the payload.,https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3
+bee-js-sleepyduck,string,solidity-langsupport-runner.service,systemd user unit of the Go agent on Linux.,https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3
+bee-js-sleepyduck,string,com.solidity.langsupport.runner,LaunchAgent of the Go agent on macOS.,https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3
+bee-js-sleepyduck,wallet,0xf8a900Db50b3331be6B768bA460BB59f3E40C344,Ethereum contract the implant reads its server address from.,https://socket.dev/blog/bee-js-compromise
+bee-js-sleepyduck,wallet,0xFd3fc58bcbd8ccc77b6000201438eDfc636E7cA7,Operator wallet that owns the configuration contract.,https://socket.dev/blog/bee-js-compromise
+bee-js-sleepyduck,ip,193.57.9.155,Server on port 4912.,https://socket.dev/blog/bee-js-compromise
+bee-js-sleepyduck,ip,185.232.84.169,ScreenConnect relay on port 8041 for the Windows payload.,https://socket.dev/blog/bee-js-compromise
 polinrider-adminide-stack,wallet,0x1eef0849eda15d87f64e51c73c8442cf3c8bcef3,Ethereum wallet whose transactions encode the server address.,https://www.sonatype.com/blog/polinrider-loader-reappears-in-hijacked-npm-packages
 polinrider-adminide-stack,ip,95.135.181.151,"Server advertised through the wallet in early November 2026, plain HTTP on port 443.",https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
 polinrider-adminide-stack,ip,166.88.134.75,Earlier server decoded from the wallet history.,https://blog.greenflagged.dev/posts/2026-11-03-adminide-stack-eth-dead-drop/
