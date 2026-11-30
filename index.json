@@ -4319,6 +4319,45 @@
       }
     },
     {
+      "id": "slopsquatting",
+      "name": "Slopsquatting: registering package names that AI models invent",
+      "description": "Language models sometimes recommend packages that do not exist, and they tend to invent the same names repeatedly. Attackers register those names and wait for developers or coding agents to install them. Researchers reported that PhantomRaven used this, and a proof-of-concept package registered under a hallucinated name, huggingface-cli, received tens of thousands of downloads.",
+      "defenses": [
+        "Do not let coding agents install packages without approval. Keep permission prompts on instead of using bypass modes.",
+        "Set a minimum release age, and block dependencies from remote URLs or git (npm allow-remote and allow-git, pnpm blockExoticSubdeps)."
+      ],
+      "references": [
+        {
+          "url": "https://thehackernews.com/2025/10/phantomraven-malware-found-in-126-npm.html",
+          "title": "PhantomRaven Malware Found in 126 npm Packages Stealing GitHub Tokens From Devs"
+        },
+        {
+          "url": "https://www.aikido.dev/blog/slopsquatting-ai-package-hallucination-attacks",
+          "title": "Slopsquatting: The AI Package Hallucination Attack Already Happening"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/security",
+          "title": "Claude Code Docs: Security"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/v11/using-npm/config",
+          "title": "npm Docs: Config"
+        },
+        {
+          "url": "https://pnpm.io/supply-chain-security",
+          "title": "pnpm: Mitigating supply chain attacks"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1195.001"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-3"
+        ]
+      }
+    },
+    {
       "id": "typosquatting",
       "name": "Typosquatting and name confusion",
       "description": "Attackers publish packages whose names closely resemble popular ones (misspellings, added suffixes, or a name borrowed from another ecosystem) so developers install them by mistake. Examples include a Go module impersonating BoltDB, PyPI and npm packages imitating colorama, and npm packages imitating Supabase and Microsoft names.",
