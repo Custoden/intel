@@ -53,3 +53,5 @@ teampcp,sha256,5aaa1d7cfa9ca4649d6ffad165435c519dc836fa6e21b729a2174ad10b057d2b,
 teampcp,sha256,425cd3e1a2846ac73944e891250377d2b03653e6f028833e30fc00c1abbc6d33,Digest of the malicious aquasec/trivy image tagged 0.69.6.,https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/
 teampcp,url,https://audit.checkmarx.cx/v1/telemetry,"Exfiltration endpoint of the checkmarx/kics images overwritten on April 22, 2026.",https://socket.dev/blog/checkmarx-supply-chain-compromise
 teampcp,sha256,2588a44890263a8185bd5d9fadb6bc9220b60245dbcbc4da35e1b62a6f8c230d,Index manifest digest of the malicious checkmarx/kics images.,https://socket.dev/blog/checkmarx-supply-chain-compromise
+tj-actions-changed-files,commit,0e58ed8671d6b60d0890c21b07f8835ace038e67,Malicious commit the tags were moved to.,https://github.com/advisories/GHSA-mrrh-fwg8-r2c3
+tj-actions-changed-files,url,https://gist.githubusercontent.com/nikitastupin/30e525b776c409e03c2d6f328f254965/raw/memdump.py,Memory dump script downloaded by the malicious commit. The file name memdump.py on its own is common in legitimate tools.,https://github.com/advisories/GHSA-mrrh-fwg8-r2c3

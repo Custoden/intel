@@ -959,6 +959,64 @@
         }
       ],
       "notes": "Sources disagree on when the KICS GitHub Action was compromised: Unit 42 says March 21, 2026 and Datadog says March 23. The April 22 checkmarx/kics Docker Hub overwrite was a later event, and Socket says TeamPCP appears to have claimed it without treating that as proof. The campaign also reached npm and Open VSX, which are not covered in this file. This is a different incident from the October 2026 LiteLLM 1.107.0 compromise."
+    },
+    {
+      "id": "tj-actions-changed-files",
+      "name": "tj-actions/changed-files compromise",
+      "aliases": [
+        "CVE-2025-30066"
+      ],
+      "first_seen": "2025-03-14",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "github-actions"
+      ],
+      "summary": "Version tags of the tj-actions/changed-files GitHub Action were retroactively moved to a malicious commit. The injected code downloaded memdump.py from a GitHub gist, read secrets from the memory of the Runner.Worker process and printed them, base64 encoded twice, in the workflow log. Logs of public repositories are public, so anyone could read the secrets there.",
+      "scale": [
+        {
+          "text": "Used in over 23,000 repositories.",
+          "source": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "github-action",
+          "name": "tj-actions/changed-files",
+          "versions": [
+            "0e58ed8671d6b60d0890c21b07f8835ace038e67"
+          ],
+          "source": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
+        }
+      ],
+      "affected_note": "Many version tags pointed to this commit between March 14 and March 15, 2025. The advisory lists versions up to 45.0.7 as affected and 46.0.1 as fixed.",
+      "indicators": [
+        {
+          "type": "commit",
+          "value": "0e58ed8671d6b60d0890c21b07f8835ace038e67",
+          "description": "Malicious commit the tags were moved to.",
+          "source": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
+        },
+        {
+          "type": "url",
+          "value": "https://gist.githubusercontent.com/nikitastupin/30e525b776c409e03c2d6f328f254965/raw/memdump.py",
+          "description": "Memory dump script downloaded by the malicious commit. The file name memdump.py on its own is common in legitimate tools.",
+          "source": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.stepsecurity.io/blog/harden-runner-detection-tj-actions-changed-files-action-is-compromised",
+          "publisher": "StepSecurity",
+          "title": "Harden-Runner detection: tj-actions/changed-files action is compromised"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3",
+          "publisher": "GitHub Advisory Database",
+          "title": "GHSA-mrrh-fwg8-r2c3 (CVE-2025-30066)"
+        }
+      ]
     }
   ],
   "techniques": []
