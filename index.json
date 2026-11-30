@@ -1,6 +1,89 @@
 {
   "campaigns": [
     {
+      "id": "sleepergem",
+      "name": "SleeperGem",
+      "aliases": [],
+      "first_seen": "2026-07-18",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "rubygems"
+      ],
+      "summary": "An attacker published git_credential_manager, a gem impersonating Microsoft's Git Credential Manager, and added it as a dependency to new releases of long-dormant gems on two unrelated maintainer accounts: Dendreo and fastlane-plugin-run_tests_firebase_testlab. From 2.8.2 the code ran on require. It skipped CI machines, downloaded a script and a native binary from an attacker account on git.disroot.org with TLS verification disabled, and installed a background service with systemd and cron persistence. When running as root it planted a setuid shell at /usr/local/sbin/ping6.",
+      "scale": [
+        {
+          "text": "fastlane-plugin-run_tests_firebase_testlab has 574,661 total downloads, across all versions.",
+          "source": "https://www.aikido.dev/blog/sleepergem-rubygems-supply-chain-attack"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "rubygems",
+          "name": "git_credential_manager",
+          "versions": [
+            "2.8.0",
+            "2.8.1",
+            "2.8.2",
+            "2.8.3"
+          ],
+          "source": "https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor"
+        },
+        {
+          "kind": "rubygems",
+          "name": "Dendreo",
+          "versions": [
+            "1.1.3",
+            "1.1.4"
+          ],
+          "source": "https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor"
+        },
+        {
+          "kind": "rubygems",
+          "name": "fastlane-plugin-run_tests_firebase_testlab",
+          "versions": [
+            "0.3.2"
+          ],
+          "source": "https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor"
+        }
+      ],
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://git.disroot.org/git-ecosystem/",
+          "description": "Attacker account on a public Forgejo instance that hosts the second stage. git.disroot.org itself is a legitimate service.",
+          "source": "https://www.aikido.dev/blog/sleepergem-rubygems-supply-chain-attack"
+        },
+        {
+          "type": "file-path",
+          "value": "$HOME/.local/share/gcm/git-credential-manager",
+          "description": "Dropped background service.",
+          "source": "https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor"
+        },
+        {
+          "type": "file-path",
+          "value": "/usr/local/sbin/ping6",
+          "description": "Setuid root shell with permissions 6777, planted when the malware runs as root.",
+          "source": "https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aikido.dev/blog/sleepergem-rubygems-supply-chain-attack",
+          "publisher": "Aikido Security",
+          "title": "SleeperGem: RubyGems supply chain attack targets dormant maintainer accounts",
+          "published": "2026-07-19"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor",
+          "publisher": "StepSecurity",
+          "title": "SleeperGem: Compromised git_credential_manager, Dendreo, and fastlane RubyGems Drop a Persistent Backdoor"
+        }
+      ],
+      "notes": "The native binary was not fully analyzed, so it is described as a backdoor rather than a confirmed stealer. Neither source explains how the maintainer accounts were taken over."
+    },
+    {
       "id": "laravel-lang",
       "name": "Laravel-Lang tag rewrite",
       "aliases": [],
