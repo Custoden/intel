@@ -1,0 +1,50 @@
+{
+  "id": "wfx-loot",
+  "name": "wfx-loot",
+  "aliases": [],
+  "first_seen": "2026-11-10",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["github-actions", "npm", "packagist", "go"],
+  "summary": "Thousands of hijacked GitHub accounts pushed a CI secret stealer of about 1,500 lines into repositories they could write to, in one of three ways: steps added to an existing workflow, a hidden .ci-*.sh script started by a postinstall hook, or a new build-audit-*.yml workflow. It posted forged success statuses under the names of the repository's required checks, sent secrets by HTTP POST to one of two hardcoded addresses, reverted within a minute and deleted the workflow run. From November 12, new copies sent data through Telegram bots instead.",
+  "scale": [
+    {
+      "text": "4,837 compromised accounts opened probe pull requests in 61,764 repositories.",
+      "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories"
+    },
+    {
+      "text": "8,093 public repositories received a malicious commit, and at least 1,806 ran the payload.",
+      "source": "https://www.ox.security/blog/thousands-of-github-accounts-hijacked-with-wfx-loot-ci-secret-stealing-malware-via-github-actions-npm/"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "packagist", "name": "digitalelvis/neuronai-studio", "versions": ["3.14.3"], "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
+    { "kind": "go", "name": "github.com/onuragtas/docker-env", "versions": ["v1.0.278", "v1.0.280"], "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" }
+  ],
+  "affected_note": "Partial list. At least 50 compromised users appear to publish packages, per Aikido, and OX Security lists more versions.",
+  "indicators": [
+    { "type": "string", "value": "194.150.166.244:8080/exfil", "description": "Exfiltration endpoint, reached over plain HTTP.", "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
+    { "type": "string", "value": "18.143.168.96:8080/exfil", "description": "Second exfiltration endpoint. The address belongs to a cloud provider and may be reassigned, so match it with the port and path.", "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
+    { "type": "string", "value": "WF_CTOKEN", "description": "Environment variable holding the campaign token.", "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
+    { "type": "string", "value": "b42d70a7aab9140ca19e8249", "description": "Campaign token value.", "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
+    { "type": "string", "value": "wfx-loot-", "description": "Prefix of the workflow artifact name.", "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
+    { "type": "string", "value": "WFX-BEGIN", "description": "Marker in step summaries.", "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" },
+    { "type": "branch", "value": "wfx-docs", "description": "Branch used by the campaign.", "source": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories" }
+  ],
+  "sources": [
+    {
+      "url": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
+      "publisher": "Aikido Security",
+      "title": "wfx-loot campaign pushes CI secret stealer to tens of thousands of repositories",
+      "published": "2026-11-12"
+    },
+    {
+      "url": "https://www.ox.security/blog/thousands-of-github-accounts-hijacked-with-wfx-loot-ci-secret-stealing-malware-via-github-actions-npm/",
+      "publisher": "OX Security",
+      "title": "Thousands Of GitHub Accounts Hijacked With wfx-loot CI Secret Stealing Malware Via GitHub Actions & npm",
+      "published": "2026-11-12"
+    }
+  ],
+  "notes": "The variable name WF_CALLBACK also appears in unrelated legitimate code, so it is not listed as an indicator. Aikido gives both 1,835 and 1,806 for the repositories that ran the payload within the same post."
+}
