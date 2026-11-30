@@ -1,6 +1,129 @@
 {
   "campaigns": [
     {
+      "id": "arrayref-proc-macro1",
+      "name": "arrayref, internment and append-only-vec compromise through the proc-macro1 typosquat",
+      "aliases": [],
+      "first_seen": "2026-08-20",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "crates"
+      ],
+      "summary": "New versions of the crates arrayref, internment and append-only-vec were published from the account of their author, whose computer or credentials the Rust Security Response Team believes were compromised. The new versions depended on proc-macro1, a typosquat of proc-macro2, and the previous versions were yanked. Its build.rs ran on every cargo build or check, downloaded a platform-specific binary from 23.254.165.112 on port 9089 with TLS verification disabled, and started it in the background with the same address on port 443 as its server.",
+      "scale": [
+        {
+          "text": "arrayref 0.3.10 was online for 86 minutes, internment 0.8.7 for 90 minutes and append-only-vec 0.1.9 for 107 minutes.",
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        }
+      ],
+      "techniques": [],
+      "affected": [
+        {
+          "kind": "crates",
+          "name": "arrayref",
+          "versions": [
+            "0.3.10"
+          ],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "internment",
+          "versions": [
+            "0.8.7"
+          ],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "append-only-vec",
+          "versions": [
+            "0.1.9"
+          ],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "proc-macro1",
+          "versions": [],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "proc-macro-en",
+          "versions": [],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "aovine",
+          "versions": [],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "arone",
+          "versions": [],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "aronenao",
+          "versions": [],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        },
+        {
+          "kind": "crates",
+          "name": "tinymember",
+          "versions": [],
+          "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+        }
+      ],
+      "affected_note": "An empty version list means every version. The malicious versions were deleted from crates.io, and the versions the attacker yanked were restored.",
+      "indicators": [
+        {
+          "type": "ip",
+          "value": "23.254.165.112",
+          "description": "Serves the second stage on port 9089 and acts as its server on port 443.",
+          "source": "https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/"
+        },
+        {
+          "type": "url",
+          "value": "https://23.254.165.112:9089/rust-crate_0.1.0",
+          "description": "Linux x86_64 second stage. Other platforms use rust-crate_0.2.0 to rust-crate_0.4.0.",
+          "source": "https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/"
+        },
+        {
+          "type": "file-path",
+          "value": "/tmp/rust-setup",
+          "description": "Second stage written on Linux and macOS.",
+          "source": "https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/"
+        },
+        {
+          "type": "file-name",
+          "value": "rust-setup-launch.vbs",
+          "description": "Windows launcher written to %TEMP% to start rust-setup.ps1 outside Cargo.",
+          "source": "https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/",
+          "publisher": "Rust Security Response Team",
+          "title": "Supply chain attack on arrayref",
+          "published": "2026-08-20"
+        },
+        {
+          "url": "https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/",
+          "publisher": "JFrog Security Research",
+          "title": "Compromised Rust crates on crates.io silently execute malware at build time",
+          "published": "2026-08-20"
+        }
+      ],
+      "notes": "The second stage was never recovered because its URLs did not respond, so what it does is unknown. The Rust team does not believe the author acted maliciously. The typosquat, build script and network details come from JFrog."
+    },
+    {
       "id": "nuget-fake-job-assessments",
       "name": "Fake .NET job assessments on NuGet",
       "aliases": [],

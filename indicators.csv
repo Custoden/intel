@@ -1,4 +1,8 @@
 campaign,type,value,description,source
+arrayref-proc-macro1,ip,23.254.165.112,Serves the second stage on port 9089 and acts as its server on port 443.,https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/
+arrayref-proc-macro1,url,https://23.254.165.112:9089/rust-crate_0.1.0,Linux x86_64 second stage. Other platforms use rust-crate_0.2.0 to rust-crate_0.4.0.,https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/
+arrayref-proc-macro1,file-path,/tmp/rust-setup,Second stage written on Linux and macOS.,https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/
+arrayref-proc-macro1,file-name,rust-setup-launch.vbs,Windows launcher written to %TEMP% to start rust-setup.ps1 outside Cargo.,https://research.jfrog.com/post/arrayref-proc-macro1-crates-io/
 nuget-fake-job-assessments,domain,cloudservicebase.ddns.net,Attacker hostname.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
 nuget-fake-job-assessments,ip,172.86.119.233,"Server that cloudservicebase.ddns.net resolved to on August 29, 2026.",https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
 nuget-fake-job-assessments,url,https://api.github.com/repos/Carol-White-Super/cloud/contents/db/avast.exe?ref=Main,Second stage downloaded by WinUI.Button through the GitHub API.,https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments
