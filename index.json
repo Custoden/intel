@@ -17,7 +17,9 @@
           "source": "https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "python-startup-hooks-pth"
+      ],
       "affected": [
         {
           "kind": "pypi",
@@ -634,7 +636,9 @@
           "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "python-startup-hooks-pth"
+      ],
       "affected": [
         {
           "kind": "pypi",
@@ -1449,7 +1453,9 @@
           "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "python-startup-hooks-pth"
+      ],
       "affected": [
         {
           "kind": "pypi",
@@ -1663,7 +1669,9 @@
           "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "python-startup-hooks-pth"
+      ],
       "affected": [
         {
           "kind": "pypi",
@@ -2407,7 +2415,9 @@
           "source": "https://www.docker.com/blog/trivy-supply-chain-compromise-what-docker-hub-users-should-know/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "python-startup-hooks-pth"
+      ],
       "affected": [
         {
           "kind": "pypi",
@@ -4256,6 +4266,42 @@
         "attack": [
           "T1546.016",
           "T1195.001"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-3"
+        ]
+      }
+    },
+    {
+      "id": "python-startup-hooks-pth",
+      "name": "Python startup execution through .pth files",
+      "description": "A malicious wheel installs a .pth file into site-packages. Python's site module runs lines that start with import in .pth files every time the interpreter starts, so the payload runs whenever any Python process launches, without the package ever being imported. litellm 1.82.8 shipped litellm_init.pth this way.",
+      "defenses": [
+        "Audit installed .pth files for lines that start with import and treat new ones as suspicious. Python 3.15 deprecates these lines, and python -S skips site processing entirely.",
+        "Publish with PyPI Trusted Publishers so a stolen long-lived API token cannot be used to upload a release."
+      ],
+      "references": [
+        {
+          "url": "https://docs.litellm.ai/blog/security-update-march-2026",
+          "title": "Security Update: Suspected Supply Chain Incident"
+        },
+        {
+          "url": "https://snyk.io/blog/poisoned-security-scanner-backdooring-litellm/",
+          "title": "How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM"
+        },
+        {
+          "url": "https://docs.python.org/3/library/site.html",
+          "title": "Python docs: site: Site-specific configuration hook"
+        },
+        {
+          "url": "https://docs.pypi.org/trusted-publishers/",
+          "title": "PyPI Docs: Publishing to PyPI with a Trusted Publisher"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1546.018",
+          "T1195.002"
         ],
         "owasp_cicd": [
           "CICD-SEC-3"

@@ -17,7 +17,7 @@
       "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
     }
   ],
-  "techniques": [],
+  "techniques": ["python-startup-hooks-pth"],
   "affected": [
     { "kind": "pypi", "name": "litellm", "versions": ["1.107.0"], "source": "https://docs.litellm.ai/blog/security-incident-oct-21-2026" }
   ],

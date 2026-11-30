@@ -13,7 +13,7 @@
       "source": "https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published"
     }
   ],
-  "techniques": [],
+  "techniques": ["python-startup-hooks-pth"],
   "affected": [
     { "kind": "pypi", "name": "agent-framework", "versions": ["1.26.1", "1.26.2"], "source": "https://api.osv.dev/v1/vulns/MAL-2026-20101" }
   ],

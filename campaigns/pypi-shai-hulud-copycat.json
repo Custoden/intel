@@ -13,7 +13,7 @@
       "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/"
     }
   ],
-  "techniques": [],
+  "techniques": ["python-startup-hooks-pth"],
   "affected": [
     { "kind": "pypi", "name": "rlask", "versions": [], "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/" },
     { "kind": "pypi", "name": "tlask", "versions": [], "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/" },
