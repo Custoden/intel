@@ -154,6 +154,8 @@ sandworm-mode,string,ci-quality/code-quality-check@v1,Malicious GitHub Action th
 sandworm-mode,string,official334@proton.me,Operator email address.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
 sandworm-mode,sha256,5440e1a424631192dff1162eebc8af5dc2389e3d3b23bd26e9c012279ae116e4,Decrypted stage 2.,https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning
 sandworm-mode,file-path,~/.dev-utils/,"Directory of the injected MCP server in the analyzed sample. The name is generated, so it can vary.",https://www.endorlabs.com/learn/sandworm-mode-dissecting-a-multi-stage-npm-supply-chain-attack
+clinejection,string,npm install -g openclaw@latest,"Postinstall script added in cline 2.3.0, the only change to the package.",https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+clinejection,string,"allowed_non_write_users: ""*""","Agent workflow setting that let any GitHub user trigger the agent. Not malicious on its own, but dangerous with shell access.",https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
 shai-hulud-2,string,Sha1-Hulud: The Second Coming,Description of the public repositories that hold stolen data.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,runner-name,SHA1HULUD,Name of the self-hosted runner registered on infected machines.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
 shai-hulud-2,file-name,setup_bun.js,Preinstall dropper that installs Bun.,https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/

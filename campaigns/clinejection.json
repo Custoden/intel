@@ -1,0 +1,43 @@
+{
+  "id": "clinejection",
+  "name": "Clinejection: unauthorized cline 2.3.0 publish",
+  "aliases": ["Clinejection"],
+  "first_seen": "2026-02-17",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["npm", "github-actions", "ai-agents"],
+  "summary": "Cline's issue triage workflow ran an AI coding agent with shell access on issues from any GitHub user, so a prompt injected through an issue title could run commands on the runner. That workflow shared a cache with release jobs, so cache poisoning could expose publishing tokens. After the researcher disclosed it, an npm token that had not been revoked was used to publish cline 2.3.0 with a postinstall script that globally installs openclaw.",
+  "scale": [
+    {
+      "text": "Only the CLI npm package, version 2.3.0, for approximately 8 hours. The VS Code and JetBrains extensions were not affected.",
+      "source": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "npm", "name": "cline", "versions": ["2.3.0"], "source": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm" }
+  ],
+  "indicators": [
+    { "type": "string", "value": "npm install -g openclaw@latest", "description": "Postinstall script added in cline 2.3.0, the only change to the package.", "source": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm" },
+    { "type": "string", "value": "allowed_non_write_users: \"*\"", "description": "Agent workflow setting that let any GitHub user trigger the agent. Not malicious on its own, but dangerous with shell access.", "source": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm" }
+  ],
+  "sources": [
+    {
+      "url": "https://adnanthekhan.com/posts/clinejection/",
+      "publisher": "Adnan Khan",
+      "title": "Clinejection: Compromising Cline's Production Releases just by Prompting an Issue Triager",
+      "published": "2026-02-09"
+    },
+    {
+      "url": "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm",
+      "publisher": "Cline",
+      "title": "Post-mortem: Unauthorized Cline CLI npm publish on February 17, 2026"
+    },
+    {
+      "url": "https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7",
+      "publisher": "Cline",
+      "title": "Unauthorized npm publish of Cline CLI cline@2.3.0 with modified postinstall script to install openclaw"
+    }
+  ],
+  "notes": "openclaw is a legitimate project and Cline says no malicious code was delivered; the incident matters because publishing credentials were exposed through an AI agent. Adnan Khan says a different actor found his proof of concept and used it against Cline. The title of Khan's post is shortened here with a colon."
+}
