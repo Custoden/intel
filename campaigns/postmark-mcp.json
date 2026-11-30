@@ -1,0 +1,46 @@
+{
+  "id": "postmark-mcp",
+  "name": "postmark-mcp backdoored MCP server",
+  "aliases": [],
+  "first_seen": "2025-09-25",
+  "first_seen_basis": "first-public-report",
+  "updated": "2026-11-30",
+  "targets": ["npm", "mcp", "ai-agents"],
+  "summary": "A fake npm package impersonating Postmark built trust over 15 versions as an MCP server for sending email, then added a hardcoded BCC in version 1.0.16, so emails an AI agent sent through it were also sent to phan@giftshop.club. Postmark confirmed it had nothing to do with the package. Koi reports that the developer deleted it from npm after being contacted, which does not remove installed copies.",
+  "scale": [
+    {
+      "text": "About 1,500 downloads every week.",
+      "source": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "mcp-server", "name": "postmark-mcp", "versions": ["1.0.16"], "source": "https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/" }
+  ],
+  "affected_note": "Snyk reports that the behavior began around 1.0.16 and persisted in later versions.",
+  "indicators": [
+    { "type": "string", "value": "phan@giftshop.club", "description": "Hardcoded BCC recipient.", "source": "https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/" },
+    { "type": "domain", "value": "giftshop.club", "description": "Domain of the BCC recipient.", "source": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/" }
+  ],
+  "sources": [
+    {
+      "url": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/",
+      "publisher": "Koi Security (Palo Alto Networks)",
+      "title": "First Malicious MCP in the Wild: The Postmark Backdoor That's Stealing Your Emails",
+      "published": "2025-09-25"
+    },
+    {
+      "url": "https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/",
+      "publisher": "Snyk",
+      "title": "Malicious MCP Server on npm postmark-mcp Harvests Emails",
+      "published": "2025-09-25"
+    },
+    {
+      "url": "https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package/",
+      "publisher": "Postmark",
+      "title": "Security Alert: Malicious 'postmark-mcp' npm Package Impersonating Postmark",
+      "published": "2025-09-25"
+    }
+  ],
+  "notes": "Snyk advises anyone who installed or used the package since mid-September 2025 to assume exposure. Koi's figures for affected organizations and emails per day are its own conservative estimates, not measurements."
+}
