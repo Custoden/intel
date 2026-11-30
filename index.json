@@ -1069,6 +1069,105 @@
       "notes": "Wiz dates the first malicious versions to September 15, 2025; Endor Labs found airpilot 0.8.8, published on September 14, 2025. Counts differ between sources because they were taken at different times. The worm only pushed the workflow to repositories that met certain criteria, per Endor Labs."
     },
     {
+      "id": "ghostaction",
+      "name": "GhostAction",
+      "aliases": [],
+      "first_seen": "2025-09-02",
+      "first_seen_basis": "first-malicious-activity",
+      "updated": "2026-11-30",
+      "targets": [
+        "github-actions"
+      ],
+      "summary": "Using what appear to be stolen maintainer credentials, the attacker committed fake security workflows to repositories under the victims' own identities. Each workflow hardcoded the names of the repository's secrets and sent their values to an attacker server in a single curl POST request. The 2026 return added a feature that scans git history for secrets using a fixed set of patterns.",
+      "scale": [
+        {
+          "text": "2025: 327 GitHub users across 817 repositories, 3,325 secrets stolen.",
+          "source": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/"
+        },
+        {
+          "text": "2026: 772 public repositories belonging to 373 GitHub users and organizations, 2,577 secrets.",
+          "source": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/"
+        }
+      ],
+      "techniques": [],
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "bold-dhawan.45-139-104-115.plesk.page",
+          "description": "2025 collector. The parent domain is a hosting platform and must not be blocked as a whole.",
+          "source": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/"
+        },
+        {
+          "type": "domain",
+          "value": "objective-hopper.45-139-104-115.plesk.page",
+          "description": "2025 collector.",
+          "source": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/"
+        },
+        {
+          "type": "domain",
+          "value": "carte-avantage.com",
+          "description": "Collector of the September 2025 second wave.",
+          "source": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/"
+        },
+        {
+          "type": "ip",
+          "value": "45.139.104.115",
+          "description": "2025 collector address. It may have been reassigned since.",
+          "source": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/"
+        },
+        {
+          "type": "ip",
+          "value": "193.32.204.199",
+          "description": "2026 collector, reached over plain HTTP.",
+          "source": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/"
+        },
+        {
+          "type": "string",
+          "value": "193.32.204.199:3000/api/workflow/receive",
+          "description": "2026 collector path, called with an ?inj= identifier.",
+          "source": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/"
+        },
+        {
+          "type": "ip",
+          "value": "170.39.218.2",
+          "description": "2026 infrastructure.",
+          "source": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/"
+        },
+        {
+          "type": "string",
+          "value": "AKIA_CTX_START",
+          "description": "Delimiter around harvested AWS-style keys in the 2026 payload.",
+          "source": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/"
+        },
+        {
+          "type": "string",
+          "value": "Prepare Cache Busting",
+          "description": "Step name in the 2025 workflow. It is a generic name, so match it together with a step that sends secrets.",
+          "source": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/",
+          "publisher": "GitGuardian",
+          "title": "The GhostAction Campaign: 3,325 Secrets Stolen Through Compromised GitHub Workflows",
+          "published": "2025-09-05"
+        },
+        {
+          "url": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/",
+          "publisher": "GitGuardian",
+          "title": "GhostAction Returns: 772 Repos Hit, 30k More in Oct",
+          "published": "2026-10-07"
+        },
+        {
+          "url": "https://dugganusa.com/post/ghostaction-returns-fake-security-audit-workflow-exfil-ip-in-feed",
+          "publisher": "DugganUSA",
+          "title": "GhostAction returns: fake security audit workflow"
+        }
+      ],
+      "notes": "Workflow file names such as security-audit.yml and security-check.yml were reported by DugganUSA but are too generic to use as indicators. DugganUSA is a secondary source that credits other researchers. GitGuardian's 2025 post has an update dated September 15, 2026 that describes the September 2025 second wave, which appears to be a typo."
+    },
+    {
       "id": "s1ngularity",
       "name": "s1ngularity (Nx compromise)",
       "aliases": [],

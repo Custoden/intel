@@ -59,6 +59,15 @@ shai-hulud,url,https://webhook.site/bb8ca5f6-4175-45d2-b042-fc9ebb8170b7,Collect
 shai-hulud,string,Shai-Hulud Migration,Description of private repositories the worm made public.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack
 shai-hulud,file-path,/tmp/processor.sh,Script that creates the shai-hulud branch and uploads the workflow.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack
 shai-hulud,file-path,/tmp/migrate-repos.sh,Script that makes private repositories public.,https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack
+ghostaction,domain,bold-dhawan.45-139-104-115.plesk.page,2025 collector. The parent domain is a hosting platform and must not be blocked as a whole.,https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/
+ghostaction,domain,objective-hopper.45-139-104-115.plesk.page,2025 collector.,https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/
+ghostaction,domain,carte-avantage.com,Collector of the September 2025 second wave.,https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/
+ghostaction,ip,45.139.104.115,2025 collector address. It may have been reassigned since.,https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/
+ghostaction,ip,193.32.204.199,"2026 collector, reached over plain HTTP.",https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/
+ghostaction,string,193.32.204.199:3000/api/workflow/receive,"2026 collector path, called with an ?inj= identifier.",https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/
+ghostaction,ip,170.39.218.2,2026 infrastructure.,https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/
+ghostaction,string,AKIA_CTX_START,Delimiter around harvested AWS-style keys in the 2026 payload.,https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/
+ghostaction,string,Prepare Cache Busting,"Step name in the 2025 workflow. It is a generic name, so match it together with a step that sends secrets.",https://blog.gitguardian.com/ghostaction-campaign-3-325-secrets-stolen/
 s1ngularity,repository-name,s1ngularity-repository,Public repository created with stolen tokens to hold exfiltrated data.,https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware
 s1ngularity,file-path,/tmp/inventory.txt,"List of sensitive file paths written by the AI CLIs. Legitimate scripts also use this path, so match it together with AI CLI permission bypass flags.",https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware
 tj-actions-changed-files,commit,0e58ed8671d6b60d0890c21b07f8835ace038e67,Malicious commit the tags were moved to.,https://github.com/advisories/GHSA-mrrh-fwg8-r2c3
