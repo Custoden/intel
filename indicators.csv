@@ -39,6 +39,7 @@ sleepergem,file-path,$HOME/.local/share/gcm/git-credential-manager,Dropped backg
 sleepergem,file-path,/usr/local/sbin/ping6,"Setuid root shell with permissions 6777, planted when the malware runs as root.",https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor
 hades-pypi,file-name,.bun_ran,Sentinel file written to the temporary directory. The same loader is used by other actors.,https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave
 hades-pypi,string,Hades - The End for the Damned,Description of the public repositories that receive the payload's results.,https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave
+pypi-shai-hulud-copycat,file-name,.bun_ran,"Execution marker in the system temporary directory, shared with the Hades wave.",https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/
 laravel-lang,domain,flipboxstudio.info,"Server for the payload and stolen data, a typosquat of flipboxstudio.com.",https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
 laravel-lang,url,https://flipboxstudio.info/payload,Stage 1 download.,https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack
 laravel-lang,url,https://flipboxstudio.info/exfil,Exfiltration endpoint.,https://www.stepsecurity.io/blog/laravel-lang-supply-chain-attack

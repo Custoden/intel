@@ -1,0 +1,42 @@
+{
+  "id": "pypi-shai-hulud-copycat",
+  "name": "Shai-Hulud copycat PyPI typosquats",
+  "aliases": [],
+  "first_seen": "2026-06-07",
+  "first_seen_basis": "first-public-report",
+  "updated": "2026-11-30",
+  "targets": ["pypi"],
+  "summary": "A single PyPI account, elitexp, published five malicious packages: four typosquats impersonating Flask, Requests and NumPy, and one existing package that was weaponized after it had been indexed. They use the open-sourced Shai-Hulud worm loader: a {package}-setup.pth file runs at Python startup and executes an obfuscated JavaScript payload of about 5 MB. Early versions of rlask also included sitecustomize.py as a backup execution path.",
+  "scale": [
+    {
+      "text": "Five malicious packages from one account.",
+      "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    { "kind": "pypi", "name": "rlask", "versions": [], "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/" },
+    { "kind": "pypi", "name": "tlask", "versions": [], "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/" },
+    { "kind": "pypi", "name": "rsquests", "versions": [], "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/" },
+    { "kind": "pypi", "name": "nhmpy", "versions": [], "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/" },
+    { "kind": "pypi", "name": "mflux-streamlit", "versions": ["0.0.3", "0.0.4"], "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/" }
+  ],
+  "affected_note": "An empty version list means every version of the typosquat. Only the listed mflux-streamlit versions are malicious.",
+  "indicators": [
+    {
+      "type": "file-name",
+      "value": ".bun_ran",
+      "description": "Execution marker in the system temporary directory, shared with the Hades wave.",
+      "source": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/",
+      "publisher": "GitLab",
+      "title": "Shai-Hulud copycat campaign targets Python developers through PyPI typosquatting",
+      "published": "2026-06-09"
+    }
+  ],
+  "notes": "GitLab calls this a copycat deployment by an independent actor using the worm code TeamPCP open-sourced on May 12, 2026. It is not the Hades wave reported by Socket, although both share the loader."
+}
