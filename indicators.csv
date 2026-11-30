@@ -66,6 +66,11 @@ nuget-fake-job-assessments,sha256,4ec23d5a7d03c906e291f5f6100704e8cf164e3a69f0b2
 sleepergem,url,https://git.disroot.org/git-ecosystem/,Attacker account on a public Forgejo instance that hosts the second stage. git.disroot.org itself is a legitimate service.,https://www.aikido.dev/blog/sleepergem-rubygems-supply-chain-attack
 sleepergem,file-path,$HOME/.local/share/gcm/git-credential-manager,Dropped background service.,https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor
 sleepergem,file-path,/usr/local/sbin/ping6,"Setuid root shell with permissions 6777, planted when the malware runs as root.",https://www.stepsecurity.io/blog/sleepergem-compromised-rubygems-drop-persistent-backdoor
+codfish-semantic-release-action,commit,5792aba0e2180b9b80b77644370a6889d5817456,"Malicious commit behind most of the moved tags, per Aikido.",https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets
+codfish-semantic-release-action,commit,bcb6b1d409144318e8fad2171d6fe06d02299d1a,"Malicious commit behind v2, per Aikido.",https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets
+codfish-semantic-release-action,commit,6b9501e1889cc45c91726729610cf69c2442b8c5,"First malicious commit, per StepSecurity.",https://www.stepsecurity.io/blog/supply-chain-compromise-codfish-semantic-release-action
+codfish-semantic-release-action,sha256,9f93d77d32833a515bc406c46da477142bb1ac2babeecb6aa42f98669a6db015,Malicious index.js.,https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets
+codfish-semantic-release-action,string,thebeautifulsnadsoftime,Dead-drop marker the payload searches GitHub commits for.,https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets
 hades-pypi,file-name,.bun_ran,Sentinel file written to the temporary directory. The same loader is used by other actors.,https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave
 hades-pypi,string,Hades - The End for the Damned,Description of the public repositories that receive the payload's results.,https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave
 pypi-shai-hulud-copycat,file-name,.bun_ran,"Execution marker in the system temporary directory, shared with the Hades wave.",https://about.gitlab.com/blog/shai-hulud-copycat-campaign-targets-python-developers/

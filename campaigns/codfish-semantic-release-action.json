@@ -1,0 +1,52 @@
+{
+  "id": "codfish-semantic-release-action",
+  "name": "codfish/semantic-release-action tag hijack",
+  "aliases": [],
+  "first_seen": "2026-06-24",
+  "first_seen_basis": "first-malicious-activity",
+  "updated": "2026-11-30",
+  "targets": ["github-actions"],
+  "summary": "An attacker moved the version tags of codfish/semantic-release-action, including the rolling major tags, to malicious commits that Aikido found were grafted in as orphans outside the main branch. The modified action still ran the real release step, then installed Bun and ran an obfuscated index.js. StepSecurity reports that the payload steals GitHub OIDC tokens and personal access tokens, and that the attacker used repository rulesets to stop the tags from being restored. Aikido ties the payload to the Miasma credential stealing toolkit through a dead-drop marker string.",
+  "scale": [
+    {
+      "text": "Aikido counted sixteen repointed tags.",
+      "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets"
+    }
+  ],
+  "techniques": [],
+  "affected": [
+    {
+      "kind": "github-action",
+      "name": "codfish/semantic-release-action",
+      "versions": ["5792aba0e2180b9b80b77644370a6889d5817456", "bcb6b1d409144318e8fad2171d6fe06d02299d1a"],
+      "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets"
+    }
+  ],
+  "affected_note": "The sources disagree on exactly which tags were moved. Pin to a commit you have verified rather than a tag.",
+  "indicators": [
+    { "type": "commit", "value": "5792aba0e2180b9b80b77644370a6889d5817456", "description": "Malicious commit behind most of the moved tags, per Aikido.", "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets" },
+    { "type": "commit", "value": "bcb6b1d409144318e8fad2171d6fe06d02299d1a", "description": "Malicious commit behind v2, per Aikido.", "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets" },
+    { "type": "commit", "value": "6b9501e1889cc45c91726729610cf69c2442b8c5", "description": "First malicious commit, per StepSecurity.", "source": "https://www.stepsecurity.io/blog/supply-chain-compromise-codfish-semantic-release-action" },
+    { "type": "sha256", "value": "9f93d77d32833a515bc406c46da477142bb1ac2babeecb6aa42f98669a6db015", "description": "Malicious index.js.", "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets" },
+    { "type": "string", "value": "thebeautifulsnadsoftime", "description": "Dead-drop marker the payload searches GitHub commits for.", "source": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets" }
+  ],
+  "sources": [
+    {
+      "url": "https://www.stepsecurity.io/blog/supply-chain-compromise-codfish-semantic-release-action",
+      "publisher": "StepSecurity",
+      "title": "codfish/semantic-release-action GitHub Action has been compromised"
+    },
+    {
+      "url": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets",
+      "publisher": "Aikido Security",
+      "title": "Compromised GitHub action codfish/semantic-release-action steals CI/CD secrets",
+      "published": "2026-06-24"
+    },
+    {
+      "url": "https://sean.dev/2026/06/codfish/semantic-release-action-compromised/",
+      "publisher": "Sean Smith",
+      "title": "codfish/semantic-release-action compromised"
+    }
+  ],
+  "notes": "The three sources name different malicious commits and different sets of affected tags, and give different payload sizes. StepSecurity and Sean Smith could not recover the exfiltration endpoint. The Miasma link is Aikido's."
+}
