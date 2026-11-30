@@ -13,7 +13,7 @@
       "source": "https://github.com/axios/axios/issues/10636"
     }
   ],
-  "techniques": ["npm-install-lifecycle-scripts"],
+  "techniques": ["npm-install-lifecycle-scripts", "maintainer-account-takeover"],
   "affected": [
     { "kind": "npm", "name": "axios", "versions": ["1.14.1", "0.30.4"], "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" },
     { "kind": "npm", "name": "plain-crypto-js", "versions": ["4.2.1"], "source": "https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package" }

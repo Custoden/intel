@@ -13,7 +13,7 @@
       "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave"
     }
   ],
-  "techniques": ["python-startup-hooks-pth"],
+  "techniques": ["python-startup-hooks-pth", "maintainer-account-takeover"],
   "affected": [
     { "kind": "pypi", "name": "bramin", "versions": ["0.0.2", "0.0.3", "0.0.4"], "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave" },
     { "kind": "pypi", "name": "cmd2func", "versions": ["0.2.2", "0.2.3"], "source": "https://socket.dev/blog/shai-hulud-descends-to-hades-miasma-pypi-wave" },

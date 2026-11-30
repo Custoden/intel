@@ -13,7 +13,7 @@
       "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
     }
   ],
-  "techniques": ["typosquatting"],
+  "techniques": ["typosquatting", "maintainer-account-takeover"],
   "affected": [
     { "kind": "crates", "name": "arrayref", "versions": ["0.3.10"], "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/" },
     { "kind": "crates", "name": "internment", "versions": ["0.8.7"], "source": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/" },

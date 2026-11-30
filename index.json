@@ -843,7 +843,8 @@
         }
       ],
       "techniques": [
-        "typosquatting"
+        "typosquatting",
+        "maintainer-account-takeover"
       ],
       "affected": [
         {
@@ -972,7 +973,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "maintainer-account-takeover"
       ],
       "affected": [
         {
@@ -1458,7 +1460,8 @@
         }
       ],
       "techniques": [
-        "python-startup-hooks-pth"
+        "python-startup-hooks-pth",
+        "maintainer-account-takeover"
       ],
       "affected": [
         {
@@ -2108,7 +2111,8 @@
         }
       ],
       "techniques": [
-        "npm-install-lifecycle-scripts"
+        "npm-install-lifecycle-scripts",
+        "maintainer-account-takeover"
       ],
       "affected": [
         {
@@ -3814,7 +3818,9 @@
           "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "maintainer-account-takeover"
+      ],
       "affected": [
         {
           "kind": "npm",
@@ -4019,7 +4025,9 @@
           "source": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/"
         }
       ],
-      "techniques": [],
+      "techniques": [
+        "maintainer-account-takeover"
+      ],
       "indicators": [
         {
           "type": "domain",
@@ -4269,6 +4277,47 @@
         ],
         "owasp_cicd": [
           "CICD-SEC-3"
+        ]
+      }
+    },
+    {
+      "id": "maintainer-account-takeover",
+      "name": "Maintainer account takeover through phishing or social engineering",
+      "description": "Attackers phish maintainers, often with lookalike registry domains asking them to update two-factor authentication, or compromise their machines, then publish malicious versions of trusted packages with the stolen access. chalk and debug were published after a maintainer was phished, eslint-config-prettier after a phished npm token, and Axios after a social engineering campaign put malware on the lead maintainer's computer.",
+      "defenses": [
+        "Use phishing-resistant multi-factor authentication for registry and source control accounts.",
+        "Publish only through trusted publishing and set the package to require two-factor authentication and disallow tokens, so stolen credentials alone cannot publish."
+      ],
+      "references": [
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-hijack-npm-packages-with-2-billion-weekly-downloads-in-supply-chain-attack/",
+          "title": "Hackers hijack npm packages with 2 billion weekly downloads in supply chain attack"
+        },
+        {
+          "url": "https://socket.dev/blog/npm-phishing-campaign-leads-to-prettier-tooling-packages-compromise",
+          "title": "Active Supply Chain Attack: npm Phishing Campaign Leads to Prettier Tooling Packages Compromise"
+        },
+        {
+          "url": "https://github.com/axios/axios/issues/10636",
+          "title": "Post Mortem: axios npm supply chain compromise"
+        },
+        {
+          "url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+          "title": "Widespread Supply Chain Compromise Impacting npm Ecosystem"
+        },
+        {
+          "url": "https://docs.npmjs.com/trusted-publishers",
+          "title": "npm Docs: Trusted publishing for npm packages"
+        }
+      ],
+      "mappings": {
+        "attack": [
+          "T1566",
+          "T1078",
+          "T1195.002"
+        ],
+        "owasp_cicd": [
+          "CICD-SEC-2"
         ]
       }
     },

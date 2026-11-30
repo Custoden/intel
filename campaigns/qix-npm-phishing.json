@@ -13,7 +13,7 @@
       "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
     }
   ],
-  "techniques": [],
+  "techniques": ["maintainer-account-takeover"],
   "affected": [
     { "kind": "npm", "name": "ansi-regex", "versions": ["6.2.1"], "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised" },
     { "kind": "npm", "name": "ansi-styles", "versions": ["6.2.2"], "source": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised" },
